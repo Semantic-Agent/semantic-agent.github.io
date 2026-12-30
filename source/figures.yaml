@@ -1,0 +1,301 @@
+# The supplementary figures of the paper, for /figures/: first the matching
+# results, then the others in the order of its sections. build.py numbers them
+# S1, S2, ... as they stand here.
+#
+# "file" names two files in source/static/figures/: NAME.svg, which the page
+# shows, and NAME.pdf, to download; add_figures.py makes both. NAME is also the
+# address of the figure, /figures/#NAME, so keep it once it is published. The
+# captions are Markdown and are those of the paper's all-figures.tex, except those
+# of the three run-trace figures, which were written for this page; "alt" says
+# what is seen, for those who cannot see it.
+
+- section: Ontology matching on the OAEI 2026 tracks
+  figures:
+    - file: matching-results
+      title: >-
+        Matching results on the OAEI Digital Humanities track
+      alt: >-
+        Bars for the mean F1, precision and recall of the matcher with ten models and of six
+        participants of OAEI 2026. Without second opinions the F1 of the matcher runs from 0.58 with
+        Spark-x2.6-4b to 0.81 with Claude Fable 5.2; the best participant, LogMap KG, has 0.61.
+      caption: >-
+        Results on the OAEI 2026 Digital Humanities track: mean F1, precision and recall over the
+        eight test cases, for the `matcher` with ten models and for the participants of OAEI 2026 as
+        published. Bars show the results without second opinions, and the number beside a bar is its
+        F1; the thin bars below show the F1 with second opinions. The dashed line marks the highest F1
+        of a participant (LogMap KG, 0.61). Semantic-Agent was run three times per test case, and its
+        results are self-scored. \* Inkling-2-mini was reminded to finish the task after 60 and 100
+        model replies and was otherwise run as the other models. † Results provided by the system's
+        authors.
+    - file: run-trace-idai-parthenos-gigachat
+      title: >-
+        A matching run on periods, step by step
+      alt: >-
+        Trace of a run of the matcher with Gigachat4-37b-a4b: its goal, its 14 steps with a block
+        for every tool call, the 13 pairs it proposed between the iDAI.world thesaurus and
+        PARTHENOS, from Bronze age to Hallstatt D, and its summary in its own words.
+      caption: >-
+        One run of the `matcher` with Gigachat4-37b-a4b on the test case that matches the periods of
+        the iDAI.world thesaurus (270 concepts) with those of PARTHENOS (192 periods). In 14 steps
+        and 61 tool calls, it read both trees, compared candidates on both sides, and saved an
+        alignment of 13 pairs, each of which waits for human review. Second opinions were available,
+        but the agent asked for none.
+    - file: run-trace-pactols-parthenos-judge-off
+      title: >-
+        A matching run on archaeological sites, step by step
+      alt: >-
+        Trace of a run of the matcher with Inkling-2-mini: its goal, its 23 steps with a block for
+        every tool call, the 20 pairs it proposed between PACTOLS and PARTHENOS, 7 of them marked
+        as narrower, and its summary in its own words.
+      caption: >-
+        One run of the `matcher` with Inkling-2-mini, without second opinions, on the test case that
+        matches the types of archaeological site in PACTOLS (69 classes) with the place types of
+        PARTHENOS (801 classes). In 23 steps and 276 tool calls, it read the source concepts,
+        searched the target for the kinds of site they name, and proposed 20 pairs, 7 of them as
+        narrower. In this run, the goal limited the agent to 80 model replies; the
+        [results of all models](#matching-results) come from runs without this limit.
+
+- section: Architecture
+  figures:
+    - file: workspace
+      title: >-
+        Structure of a project directory
+      alt: >-
+        Directory tree of my-project with pizza.owl and the folder .semantic-space, and beside
+        each entry what it holds. Only cache/ is marked as temporary.
+      caption: >-
+        Original files are read but never modified. All records are stored as plain files in a
+        hidden directory that moves with the project. The SPARQL store can be deleted and
+        rebuilt from these files.
+
+- section: Blocks
+  figures:
+    - file: block-identity
+      title: >-
+        Block identity and versioning
+      alt: >-
+        Two selectors, all statements about ParmesanTopping and lines 1694 to 1705 of the file,
+        before and after the correction. Both have version 45e5d45e before it; afterwards the
+        first has version 3dbdc1e8 and the second is read-only.
+      caption: >-
+        The identifier is derived from the selector, and the version from the content. Two
+        selectors that yield the same statements therefore share a version. After an accepted
+        change, the first block has a new version, whereas the second, which is taken from the
+        unmodified file, becomes read-only.
+    - file: block-formula
+      title: >-
+        Class expressions as atomic units
+      alt: >-
+        Graph of the ten RDF statements behind one restriction on Margherita, joined by blank
+        nodes, and three examples of line ranges that are editable or read-only.
+      caption: >-
+        One restriction on the class `Margherita` corresponds to ten RDF statements connected by
+        blank nodes. A block is editable only if all of its statements are contained in the
+        ontology and no class expression is truncated.
+    - file: sizes
+      title: >-
+        Entity descriptions at three levels of detail
+      alt: >-
+        The class Margherita described in one line of 40 characters, in a paragraph of 350 and
+        in full with 590.
+      caption: >-
+        Entity descriptions at three levels of detail, as returned by `describe_entity` for the
+        class `Margherita` (IRI abbreviated as “`<...>`”). Agents screen many entities at the
+        line level and request further detail only where a decision requires it.
+
+- section: Verified memory
+  figures:
+    - file: block-memory
+      title: >-
+        Three questions of a user, answered
+      alt: >-
+        On the left, the recorded actions: original class, proposal, corrected class and note.
+        They lead through the records to three questions and their answers on the right.
+      caption: >-
+        Answering the three questions of a user from the records of one correction to the Pizza
+        ontology. The answers summarise the output of the tools indicated. The verified
+        note is also listed by `describe_entity`, so that subsequent agents encounter it without
+        a dedicated query.
+
+- section: Tools and permission levels
+  figures:
+    - file: commands-map
+      title: >-
+        Terminal commands and their tools
+      alt: >-
+        Two columns of terminal commands, grouped by command, each joined to its tool and marked
+        as read, write, propose, decide or external. Below, 14 commands without a tool and 6
+        tools without a command.
+      caption: >-
+        Terminal commands and the corresponding tools (58 pairs). Symbols indicate the effect of
+        each tool. An automated test verifies that every command either has a corresponding tool
+        or is explicitly reserved for the user.
+
+- section: Agents and pipelines
+  figures:
+    - file: agents
+      title: >-
+        Agents, their tools and the resources they access
+      alt: >-
+        Matrix of six agents and the tools each of them has, with lines from the tools to
+        ontologies, proposals, blocks, long-term memory, alignments, judgments and run records.
+      caption: >-
+        Agents, the tools available to the specialist agents, and the resources these tools
+        access. Specialists read, write working material and propose changes, but cannot make
+        decisions. Accepting proposals and verifying blocks (amber) is reserved for the user, or
+        for the assistant at a permission level chosen by the user.
+    - file: agent-editor
+      title: >-
+        The editor agent
+      alt: >-
+        Diagram. On the left, a box for the editor with its input (a requested change), output
+        and validation, and its number of tools (14). Lines connect it to each tool in the
+        middle, marked by its effect (read, write or propose), and each tool to the resources it
+        accesses on the right: ontologies, proposals (pending review), blocks and long-term
+        memory; the arrows of the three propose tools are dashed.
+      caption: >-
+        Given a requested change, it returns proposals and a summary, using 14 tools that read
+        the ontologies, blocks and long-term memory, record blocks, and create proposals (dashed
+        arrows). The result is accepted only if it contains at least one proposal created in the
+        same run. Proposals take effect only when the user accepts them.
+    - file: run
+      title: >-
+        Execution of a specialist agent
+      alt: >-
+        Flow of a run: input to the model, tool calls and their results, finish, validation, and
+        the result. A rejected result goes back to the model with the reason. Every run ends in
+        a run record.
+      caption: >-
+        The model calls the tools of its task until it submits a result. The result is validated
+        and, if necessary, returned with the reason for its rejection. Every run is recorded,
+        regardless of its outcome.
+    - file: run-trace-4-dynastie
+      title: >-
+        A placement run, step by step
+      alt: >-
+        Trace of a run of the placer with Claude Haiku 5.5: the goal to place the concept
+        4. Dynastie, its 5 steps with 9 tool calls, the place it proposed under Altes Reich among
+        the dynasties of the iDAI.world thesaurus, and the 5 statements it would add.
+      caption: >-
+        One run of the `placer` with Claude Haiku 5.5, asked to place the concept *4. Dynastie* in
+        the iDAI.world thesaurus. In 5 steps and 9 tool calls, it searched for the concept, read the
+        parent and a sibling dynasty as a pattern, and proposed five statements that add the concept
+        under *Altes Reich*. The proposal waits for human review.
+    - file: context
+      title: >-
+        Context management
+      alt: >-
+        The context window in the middle, with instructions, tools, briefing, task and tool
+        results. On the left, what is read incrementally; on the right, what happens outside the
+        window.
+      caption: >-
+        Each specialist agent receives only the tools of its task. Ontologies, blocks, memory
+        and files are accessed incrementally (default limits shown). Judgments that require many
+        entity descriptions are made in separate requests, and only their verdicts are returned.
+        The assistant can start specialist runs, and the `matcher` can hand over its task.
+    - file: collaboration
+      title: >-
+        Collaboration between agents
+      alt: >-
+        The user and the assistant on the left, five specialist agents in the middle, and the
+        shared project on the right, with proposals that wait for the user.
+      caption: >-
+        The assistant coordinates a task and delegates subtasks to specialist agents, which can
+        also be started directly by the user. Each specialist receives a goal and returns a
+        result. Beyond this exchange, agents cooperate only through the shared project, in which
+        all changes remain proposals until the user accepts them.
+
+- section: Using the resource
+  figures:
+    - file: use-case-quality
+      title: >-
+        Quality control of the Pizza ontology
+      alt: >-
+        Four steps, check, propose, decide and verify. Of three proposals, the first and the
+        third are accepted and the second is refused as stale.
+      caption: >-
+        Use case: quality control of the Pizza ontology, as distributed by Protégé. Two checks
+        identify a class with misspelled labels and a class without an English label. Three
+        corrections are proposed; two are accepted, and one is refused because an earlier change
+        has made it stale. The numbers are output of the tool; no language model was used.
+    - file: scenario-correction
+      title: >-
+        Scenario 1: finding and correcting errors
+      alt: >-
+        Sequence diagram in 11 steps between the user, the assistant, the explorer, the editor
+        and the project.
+      caption: >-
+        The `explorer` identifies a misspelled label, and the assistant passes the finding to
+        the `editor` as a self-contained goal. The `editor` creates a proposal, which the user
+        confirms. The specialists do not communicate directly. The error is real (“Tobasco” in
+        the Pizza ontology); the sequence of tool calls is illustrative.
+    - file: scenario-matching
+      title: >-
+        Scenario 2: matching two large ontologies
+      alt: >-
+        Sequence diagram in 11 steps between the user, the assistant, the matcher, the
+        large-matcher and the project.
+      caption: >-
+        The `matcher` recognises that the task exceeds its capacity and hands it over to the
+        `large-matcher`, which extends one alignment part by part. The assistant presents the
+        uncertain mappings to the user. Because agents cannot modify alignments created by other
+        agents, the user removes incorrect mappings. The sequence is illustrative.
+    - file: scenario-placement
+      title: >-
+        Scenario 3: placing a new concept
+      alt: >-
+        Sequence diagram in 11 steps between the user, the assistant, the placer, a model for
+        the second opinion and the project.
+      caption: >-
+        The `placer` first verifies that the ontology contains no equivalent class. It then
+        examines the candidate superclasses, requests a second opinion if it is uncertain, and
+        proposes a single class. The candidates shown are the two highest-ranked results for the
+        Pizza ontology; the remaining sequence is illustrative.
+    - file: scenario-reuse
+      title: >-
+        Scenario 4: reuse across sessions
+      alt: >-
+        Sequence diagram in 9 steps over two sessions: User A and the editor in the first,
+        the explorer and User B in the second, and the project between them.
+      caption: >-
+        In the first session, the `editor` proposes a correction and records a note, and User
+        A accepts the proposal and verifies the note. In a later session, the `explorer` finds
+        the note when it examines the class and retrieves the decision from long-term memory.
+        The agents share no conversation, only verified records. The sequence is illustrative.
+    - file: scenario-batch
+      title: >-
+        Scenario 5: unattended processing with deferred review
+      alt: >-
+        Sequence diagram in 6 steps between a script, the assistant in -p mode, the project and
+        the user, who reviews later.
+      caption: >-
+        A script assigns a task to the assistant in non-interactive mode. The assistant can read
+        and propose, but it can neither decide nor start specialist agents. The user reviews the
+        proposals later; proposals that have become stale in the meantime are refused. The
+        missing English label of `NamedPizza` is real; the sequence is illustrative.
+
+- section: Functional evaluation
+  figures:
+    - file: validation-overview
+      title: >-
+        Results of the functional validation
+      alt: >-
+        The 28 tasks in three groups, each with one mark for every kind of item: passed, passed
+        in part or failed. In total, 132 of 139 items passed.
+      caption: >-
+        Functional validation of Semantic-Agent 0.1.0b1 with Claude Haiku 5.5 at medium effort.
+        Each mark denotes one kind of item in one item set, and is shown as passed only if every
+        item of that kind passed. Of 139 items in 28 tasks, 132 passed; 99 items required the
+        model and 40 did not. One answer that did not follow the required output format was
+        judged manually. The validation tests capability, that is, whether a function produces
+        the specified result on items of known outcome; it is not a measure of performance.
+    - file: validation-coverage
+      title: >-
+        Components exercised by the validation
+      alt: >-
+        Matrix of the 28 tasks and what each evaluates: placer, matcher, large-matcher, editor,
+        explorer, assistant or commands.
+      caption: >-
+        Components exercised by the tasks of the functional validation. Each of the five
+        specialist agents and the assistant in its unattended mode is evaluated by at least one
+        task; four tasks evaluate terminal commands without an agent.

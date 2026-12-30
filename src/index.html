@@ -1,0 +1,111 @@
+{# The home page. The opening and how to install are written here. The list below them is
+   made from the pages in build.py's PAGES, and the last part is source/index.md. #}
+{% extends "base.html" %}
+{% from "parts.html" import fan, meta %}
+{% set here = "/" %}
+{% set name = "Semantic-Agent: a knowledge agent for ontology engineering" %}
+
+{% block page_title %}{{ name }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}/">{% endblock %}
+{% block meta %}
+{{ meta(name, description, site_url ~ "/") }}
+<meta name="author" content="{{ author }}">
+<link rel="preload" href="/fonts/reddit-mono.woff2" as="font" type="font/woff2" crossorigin>
+{% endblock %}
+
+{% block main_class %}home{% endblock %}
+
+{% block content %}
+<section class="hero ground">
+  <div class="intro">
+    <h1><b>Semantic-Agent</b><span class="aside">:</span> <span>a knowledge agent for ontology engineering</span></h1>
+    <p>It answers questions about OWL, RDFS and SKOS ontologies, changes them, matches them, and finds where a new concept belongs.</p>
+  </div>
+
+  {# A chat that took place: run r-203cadc981, with Claude Sonnet 5.6, of 28 December 2026. Every line is as
+     semantic-agent prints it. Left out are a greeting before the question, and what comes after "…". All 29
+     calls are here, and they scroll as in a terminal. Below the opening, over its whole width, are the three
+     events of the file that the agent wrote. The numbers are the seconds after which a line appears. #}
+  <div class="chat">
+    {% set looked = "E12_Production E96_Purchase E8_Acquisition E9_Move E22_Human-Made_Object E52_Time-Span E21_Person E53_Place E35_Title E41_Appellation E55_Type E74_Group P108_has_produced P14_carried_out_by P7_took_place_at P4_has_time-span P82a_begin_of_the_begin P82b_end_of_the_end P24_transferred_title_of P22_transferred_title_to P25_moved P26_moved_to P102_has_title P1_is_identified_by P2_has_type P190_has_symbolic_content P3_has_note".split() %}
+    {% set briefly = ("E53_Place", "E35_Title", "E41_Appellation", "E55_Type", "E74_Group", "P3_has_note") %}
+    <div class="terminal" role="group" aria-label="A chat in the terminal">
+      <p class="titlebar" aria-hidden="true"><span><i></i><i></i><i></i></span> semantic-agent chat</p>
+      <div class="screen">
+        <p><span class="prompt">$</span> <kbd>semantic-agent chat</kbd></p>
+        <p class="after"><span class="prompt">you&gt;</span> <kbd>Describe the life of the Mona Lisa in CIDOC CRM. Leonardo da Vinci painted it in Florence between 1503 and 1519, King Francis I of France bought it around 1518, and in 1797 it was moved to the Louvre. Look up every class and property you use, save the data as mona-lisa.ttl.</kbd></p>
+        <div class="calls after" tabindex="0" role="group" aria-label="The {{ looked | length + 2 }} calls">
+          <ul>
+            <li style="--at: 0.7s">  · search_entities ontology='crm' text='production carried out by took place at time-span' limit=30  ok</li>
+            {% for name in looked %}
+            <li style="--at: {{ "%.2f" | format(1.1 + 0.08 * loop.index0) }}s">  · describe_entity ontology='crm' entity='{{ name }}'{{ " size='paragraph'" if name in briefly }}  ok</li>
+            {% endfor %}
+            <li style="--at: 3.8s">  · <b>write_file</b> file='mona-lisa.ttl' content='@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/…  ok</li>
+            <li class="working" aria-hidden="true">working… (Ctrl-C stops)</li>
+          </ul>
+        </div>
+        <p class="reply">I saved the data to <code>mona-lisa.ttl</code> in the project folder. The ontology itself is unchanged. …</p>
+        <p class="reply after" aria-hidden="true"><span class="prompt">you&gt;</span> <i></i></p>
+      </div>
+    </div>
+    <p class="source">A real chat, shortened. The model is <span class="nb">Claude Sonnet 5.6</span>. Below are the events it saved.</p>
+  </div>
+
+  <div class="life">
+    <p><b>Mona Lisa</b> <small>E22 Human-Made Object</small></p>
+    <ol>
+      {% for date, number, event, links in (
+        ("1503–1519", "E12", "Production", (("P14 carried out by", "Leonardo da Vinci"), ("P7 took place at", "Florence"))),
+        ("around 1518", "E96", "Purchase", (("P22 transferred title to", "Francis I"),)),
+        ("1797", "E9", "Move", (("P26 moved to", "Louvre"),))) %}
+      <li style="--n: {{ loop.index0 }}"><b>{{ date }}</b> <span class="event"><small>{{ number }}</small> {{ event }}</span>
+        {% for property, thing in links %}<span class="link"><small>{{ property }}</small> <b>{{ thing }}</b></span> {% endfor %}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <div class="split">
+    <h2>Install on Linux</h2>
+    <div>
+      {# One command at a time. The browser switches between them by itself, see "how to install" in styles.css. #}
+      <div class="code">
+        <div class="toolbar">
+          <div class="tools" role="radiogroup" aria-label="Install with">
+            <label><input type="radio" name="tool" value="uv" checked>uv</label>
+            <label><input type="radio" name="tool" value="pip">pip</label>
+          </div>
+          <div class="either">
+            <p class="for-uv">No uv yet? <a href="https://docs.astral.sh/uv/getting-started/installation/">Get uv</a></p>
+            <p class="for-pip">Needs Python&nbsp;3.12+</p>
+          </div>
+        </div>
+        <div class="either">
+          {% for tool, command in (("uv", "uv tool install"), ("pip", "pip install")) %}
+          <div class="command for-{{ tool }}">
+            <pre><span aria-hidden="true">$</span><code id="install-{{ tool }}"><b>{{ command }}</b> "semantic-agent<wbr>[anthropic,<wbr>openai,<wbr>mcp]"</code></pre>
+            <button type="button" data-copy="install-{{ tool }}" hidden>Copy<span class="aside"> the command for {{ tool }}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8.7" height="8.7" rx="2"/><path d="M10.6 5.3V3.8a2 2 0 0 0-2-2H3.8a2 2 0 0 0-2 2v4.8a2 2 0 0 0 2 2h1.5"/></svg></button>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <p class="go"><a class="button" href="/Semantic-Agent/">Get started</a> <a href="/Semantic-Agent/MANUAL/">Read the manual</a> <a href="/Semantic-Agent/#known-limits">Limits of this beta</a></p>
+    </div>
+  </div>
+</section>
+
+<nav class="ways" aria-label="What it does">
+  {% call(leaf) fan(fans.pages, "wide") %}
+  {% set page = topics[leaf.name] %}
+  <h2><a href="{{ page.href }}">{{ page.link }}</a></h2>
+  <p>{{ page.teaser }}</p>
+  {% endcall %}
+</nav>
+
+<section class="paper" id="paper">
+  <div class="split">
+    {{ content }}
+  </div>
+</section>
+{% endblock %}

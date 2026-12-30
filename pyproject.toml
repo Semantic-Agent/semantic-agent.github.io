@@ -1,0 +1,16 @@
+# The Python side of this site, kept by uv: "uv sync" makes .venv/ from it.
+# The site is not a package that anybody installs, hence "package = false".
+
+[project]
+name = "semantic-agent-site"
+version = "0"
+description = "The project page of Semantic-Agent, https://semantic-agent.github.io/"
+requires-python = ">=3.12"
+dependencies = [
+    "oxie>=0.6.0,<0.7",
+    # reads source/figures.yaml
+    "pyyaml>=6",
+]
+
+[tool.uv]
+package = false

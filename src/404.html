@@ -1,0 +1,22 @@
+{# GitHub Pages shows this for an address it cannot find. #}
+{% extends "base.html" %}
+
+{% block page_title %}Page not found: {{ title }}{% endblock %}
+
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block main_class %}page lost{% endblock %}
+
+{% block content %}
+<h1>This page does not exist</h1>
+<p>The link may be out of date, or the page may have moved. Try one of these:</p>
+<ul>
+  <li><a href="/">The project page</a></li>
+  {% for page in topics.values() %}
+  <li><a href="{{ page.href }}">{{ page.link }}</a></li>
+  {% endfor %}
+  <li><a href="/Semantic-Agent/">Get started</a></li>
+  <li><a href="/Semantic-Agent/MANUAL/">The manual</a></li>
+  <li><a href="/figures/">The supplementary figures of the paper</a></li>
+</ul>
+{% endblock %}

@@ -1,0 +1,24 @@
+{# /models/: the text is source/models.md. #}
+{% extends "topic.html" %}
+{% from "parts.html" import fan %}
+{% set name = "models" %}
+
+{% block picture %}
+{# A heading where a new group begins, then what one wants to do, with where the manual says how, and the commands. #}
+{% set work = {
+  "look": ("No model at all", "Look into an ontology", "looking-into-an-ontology", "search describe tree inspect"),
+  "change": ("", "Change it by hand, with a record", "changing-an-ontology", "propose proposal"),
+  "ask": ("", "Ask in SPARQL", "the-endpoint", "endpoint memory"),
+  "match": ("A model for part of it", "Match two ontologies", "alignments", "alignment"),
+  "subsumption": ("", "Find subclass statements it may lack", "subclass-statements-an-ontology-may-lack", "subsumption"),
+  "chat": ("A model", "Talk about it, and have it changed", "chat", "chat"),
+  "task": ("", "Give one task, from a script", "one-task-without-a-chat--p", "-p"),
+  "place": ("", "Find where a new concept belongs", "placing-a-new-concept-with-an-agent", "agent"),
+  "code": ("", "Do all this from Claude Code", "chat-in-claude-code", "mcp"),
+} %}
+{% call(leaf) fan(fans.tasks, "wide") %}
+{% set group, task, anchor, commands = work[leaf.name] %}
+{% if group %}<h2>{{ group }}</h2>{% endif %}
+<p><a href="/Semantic-Agent/MANUAL/#{{ anchor }}">{{ task }}</a> <span>{% for command in commands.split() %}<code>{{ command }}</code> {% endfor %}</span></p>
+{% endcall %}
+{% endblock %}

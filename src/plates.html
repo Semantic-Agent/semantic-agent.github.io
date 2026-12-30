@@ -1,0 +1,49 @@
+{# What the two pages with figures have in common: figures.html and additional.html.
+   "sections" is a list from build.py's read_figures(). #}
+
+{# All figures of a page, made small: each one whole, not a corner of it. #}
+{% macro contents(sections) %}
+<nav aria-label="All figures">
+  {% for figure in sections | sum(attribute="figures", start=[]) %}
+  <a href="#{{ figure.file }}"><img src="{{ figure.address }}.svg" width="{{ figure.width }}" height="{{ figure.height }}" alt="" loading="lazy" decoding="async"><b>{{ figure.number }}</b> <span>{{ figure.title | e }}</span></a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{# The figures, each with its caption. "--ratio" lets a figure be as wide as it
+   can be while the window still shows all of it; "long" is one that is read
+   from top to bottom, like a page. The button and the dialog need site.js. #}
+{% macro plates(sections) %}
+<div class="body">
+  {% for section in sections %}
+  <section class="group" id="{{ section.id }}">
+    <h2>{{ section.section }} <a href="#all">All figures</a></h2>
+    {% for figure in section.figures %}
+    <figure id="{{ figure.file }}"{% if figure.ratio < 0.75 %} class="long"{% endif %} style="--ratio: {{ figure.ratio }}">
+      <figcaption>
+        <h3><a href="#{{ figure.file }}">{{ figure.number }}</a> {{ figure.title | e }}</h3>
+        {{ figure.caption }}
+        <p class="open"><button type="button" hidden>Enlarge<span class="aside"> {{ figure.number }}</span></button> <a href="{{ figure.address }}.svg">SVG<span class="aside"> of {{ figure.number }}</span></a> <a href="{{ figure.address }}.pdf">PDF<span class="aside"> of {{ figure.number }}</span></a></p>
+      </figcaption>
+      <a class="picture" href="{{ figure.address }}.svg" tabindex="-1"><img src="{{ figure.address }}.svg" width="{{ figure.width }}" height="{{ figure.height }}" data-points="{{ figure.points }}" alt="{{ figure.alt | e }}" loading="lazy" decoding="async"></a>
+    </figure>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+
+<dialog class="viewer ground" id="viewer" aria-labelledby="viewer-title">
+  <h2 id="viewer-title"></h2>
+  <div class="does">
+    <button type="button" data-do="previous">Previous</button>
+    <div>
+      <button type="button" data-do="smaller" aria-label="Smaller">−</button>
+      <button type="button" data-do="whole">Whole figure</button>
+      <button type="button" data-do="larger" aria-label="Larger">+</button>
+    </div>
+    <button type="button" data-do="next">Next</button>
+  </div>
+  <button type="button" data-do="close">Close</button>
+  <div class="stage" tabindex="0" role="group" aria-label="The figure, enlarged"><img src="data:," alt="" draggable="false"></div>
+</dialog>
+{% endmacro %}

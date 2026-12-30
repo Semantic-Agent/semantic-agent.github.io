@@ -1,0 +1,28 @@
+{# The additional figures, at /figures/additional/. What they are is
+   additional/figures.yaml; without that folder this page is not built. How they
+   look is plates.html. #}
+{% extends "base.html" %}
+
+{% from "parts.html" import meta %}
+{% from "plates.html" import contents, plates %}
+{% set here = "/figures/additional/" %}
+{% set count = additional | map(attribute="figures") | map("length") | sum %}
+{% set about = count ~ " additional figures on Semantic-Agent, with their captions, as SVG and as PDF." %}
+
+{% block page_title %}Additional figures: {{ meta_data.title }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}{{ here }}">{% endblock %}
+{% block meta %}{{ meta("Additional figures: " ~ meta_data.title, about, site_url ~ here) }}{% endblock %}
+
+{% block main_class %}figures{% endblock %}
+
+{% block content %}
+<section class="sheet ground" id="all">
+  <h1>Additional figures</h1>
+  <p>{{ count }} more figures on how Semantic-Agent works, beside the <a href="/figures/">supplementary figures</a> of the paper.</p>
+  {{ contents(additional) }}
+</section>
+
+{{ plates(additional) }}
+
+<p class="next">Back: <a href="/figures/">See the supplementary figures</a></p>
+{% endblock %}

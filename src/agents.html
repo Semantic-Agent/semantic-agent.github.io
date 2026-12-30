@@ -1,0 +1,19 @@
+{# /agents/: the text is source/agents.md. #}
+{% extends "topic.html" %}
+{% from "parts.html" import fan %}
+{% set name = "agents" %}
+
+{% block picture %}
+{# What you give each agent, and what you get. An answer is no proposal; the rest is. #}
+{% set work = {
+  "explorer": ("a question", "an answer, and the entities it rests on"),
+  "editor": ("a change you want", "proposals"),
+  "placer": ("a new concept", "a proposal that puts it where it belongs"),
+  "matcher": ("two ontologies", "a list of pairs"),
+  "large-matcher": ("two large ontologies", "a list of pairs, made a part at a time"),
+} %}
+{% call(leaf) fan(fans.agents, "wide") %}
+<h2>{{ leaf.name }}</h2>
+<p>You give it {{ work[leaf.name][0] }}. You get {{ work[leaf.name][1] }}.</p>
+{% endcall %}
+{% endblock %}

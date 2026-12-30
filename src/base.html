@@ -1,0 +1,66 @@
+{# The frame of every page: head, menu and footer.
+
+   The menu has the pages of build.py's PAGES and the lists in
+   src/meta_data.json. A page says where it is with "here", so that the menu can
+   mark it. Pages that have no template here (posts, the blog index) use the
+   ones that come with oxie, which extend this file too. #}
+{% set here = here | default("") %}
+{% macro links(items) %}
+{% for item in items %}
+<a href="{{ item.href }}"{% if item.href == here %} aria-current="page"{% endif %}>{{ item.name or item.menu }}</a>
+{% endfor %}
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block page_title %}{{ title }}{% endblock %}</title>
+{% block canonical %}{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}{% endblock %}
+{% if feed_url %}<link rel="alternate" type="application/rss+xml" title="{{ meta_data.title }}" href="{{ feed_url }}">{% endif %}
+{% block meta %}{% endblock %}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+{% if has_posts %}<link rel="stylesheet" href="/pygments.css">{% endif %}
+{% if jsonld %}<script type="application/ld+json">
+{{ jsonld }}
+</script>{% endif %}
+<script src="/site.js" defer></script>
+{% block scripts %}{% endblock %}
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top ground">
+  <a href="/" class="name">
+    {# source/static/favicon.svg without its tile #}
+    <svg viewBox="4 3 24 26" fill="none" stroke="currentColor" aria-hidden="true"><path d="M23 8H14a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H12.6" stroke-width="4"/><circle cx="23" cy="8" r="4.2" fill="currentColor" stroke="none"/><circle class="ring-end" cx="9.2" cy="24" r="3.4" stroke-width="2.7"/></svg>
+    {{ meta_data.title }}
+  </a>
+  {# In a narrow window the menu opens over the page. The browser does that by itself. #}
+  <button type="button" class="menu" popovertarget="menu">Menu</button>
+  <nav id="menu" class="ground" popover aria-label="Main">
+    <div>{{ links(topics.values()) }}{{ links(meta_data.paper[:1]) }}</div>
+    <div>{% if has_posts %}<a href="/blog_index.html">Blog</a>{% endif %}{{ links(meta_data.docs) }}</div>
+    <button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button>
+  </nav>
+</header>
+
+<main id="main" class="{% block main_class %}page{% endblock %}">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot ground">
+  <nav aria-label="Footer">
+    <div><h2>What it does</h2>{{ links(topics.values()) }}</div>
+    <div><h2>The paper</h2>{{ links(meta_data.paper) }}</div>
+    <div><h2>The tool</h2>{{ links(meta_data.docs) }}{{ links(meta_data.more) }}</div>
+  </nav>
+  <p>Apache License 2.0. Built with <a href="https://puyuwang.org/oxie/">oxie</a>.</p>
+</footer>
+
+</body>
+</html>

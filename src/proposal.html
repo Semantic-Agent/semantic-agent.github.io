@@ -1,0 +1,22 @@
+{# The proposal on the page about changes, for a visitor to decide. It is real: the texts are what the
+   tool says when it is made for the Pizza ontology 2.0.0, which has this mistake.
+   source/static/site.js makes the two buttons work. #}
+<section class="proposal whole" id="proposal" data-state="proposed" aria-label="A proposal, for you to decide">
+  <p class="number"><code>Proposal p-b2a9cd056e</code> <code id="state">proposed</code></p>
+  <p class="word">Four Seasons</p>
+  <p>Its Portuguese label says “four cheeses”. That is another pizza, Quattro Formaggi.</p>
+  <dl>
+    <dt>Takes out 1 statement</dt>
+    <dd><code>:FourSeasons rdfs:label "Quatro<b>Queijos</b>"@pt .</code></dd>
+    <dt>Puts in 1 statement</dt>
+    <dd><code>:FourSeasons rdfs:label "Quatro<b>Estacoes</b>"@pt .</code></dd>
+  </dl>
+  <div class="decision">
+    <div id="decide" hidden>
+      <button type="button" data-decide="accepted">Accept</button>
+      <button type="button" data-decide="rejected">Reject</button>
+      <button type="button" data-decide="proposed" hidden>Reset</button>
+    </div>
+    <p id="answer" role="status">Nothing has been changed yet.</p>
+  </div>
+</section>

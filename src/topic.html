@@ -1,0 +1,33 @@
+{# What the pages in build.py's PAGES share: an opening with a picture, the text
+   of source/NAME.md, and the way to the next page.
+   Each page extends this file, says its "name" and draws its picture. #}
+{% extends "base.html" %}
+{% from "parts.html" import meta %}
+{% set page = topics[name] %}
+{% set here = page.href %}
+
+{% block page_title %}{{ page.title }}: {{ meta_data.title }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}{{ page.href }}">{% endblock %}
+{% block meta %}{{ meta(page.title ~ ": " ~ meta_data.title, page.summary, site_url ~ page.href) }}{% endblock %}
+
+{% block main_class %}topic{% endblock %}
+
+{% block content %}
+<section class="hero ground {{ name }}">
+  <div class="intro">
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.summary }}</p>
+  </div>
+  {% block picture %}{% endblock %}
+</section>
+
+{{ page.content }}
+
+{% set all = topics.values() | list %}
+{% set place = all.index(page) + 1 %}
+{% if place < all | length %}
+<p class="next">Next: <a href="{{ all[place].href }}">{{ all[place].link }}</a></p>
+{% else %}
+<p class="next">Next: <a href="/figures/">See the supplementary figures</a></p>
+{% endif %}
+{% endblock %}

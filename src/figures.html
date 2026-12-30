@@ -1,0 +1,30 @@
+{# The supplementary figures, at /figures/. What they are is source/figures.yaml;
+   build.py reads it and adds the numbers. How they look is plates.html. #}
+{% extends "base.html" %}
+
+{% from "parts.html" import meta %}
+{% from "plates.html" import contents, plates %}
+{% set here = "/figures/" %}
+{% set count = figures | map(attribute="figures") | map("length") | sum %}
+{% set more = additional | map(attribute="figures") | map("length") | sum %}
+{% set about = "The " ~ count ~ " supplementary figures of the paper on Semantic-Agent, with their captions, as SVG and as PDF." %}
+
+{% block page_title %}Supplementary figures: {{ meta_data.title }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}{{ here }}">{% endblock %}
+{% block meta %}{{ meta("Supplementary figures: " ~ meta_data.title, about, site_url ~ here) }}{% endblock %}
+
+{% block main_class %}figures{% endblock %}
+
+{% block content %}
+<section class="sheet ground" id="all">
+  <h1>Supplementary figures</h1>
+  <p>{{ count }} figures that go with the paper <cite>Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents</cite>.{% if additional %} There are also {{ more }} <a href="/figures/additional/">additional figures</a>.{% endif %}</p>
+  {{ contents(figures) }}
+</section>
+
+{{ plates(figures) }}
+
+{% if additional %}
+<p class="next">Next: <a href="/figures/additional/">See the additional figures</a></p>
+{% endif %}
+{% endblock %}

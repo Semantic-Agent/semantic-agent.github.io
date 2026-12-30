@@ -1,0 +1,92 @@
+{# /matching/: the text is source/matching.md. The picture is one of two runs of
+   the matching agents, source/run-places.json and source/run-anatomy.json. Each
+   is drawn as it ended, with its result in words. source/static/runs.js shows
+   the buttons, plays it and fills the list, and shows one run at a time, with
+   the text that has the same "data-run". #}
+{% extends "topic.html" %}
+{% set name = "matching" %}
+
+{% block scripts %}<script src="/runs.js" defer></script>{% endblock %}
+
+{% macro player(run) %}
+{% set last = run.moments[-1] %}
+<div class="player">
+  <div class="controls" hidden>
+    <button type="button" class="play">Play</button>
+    <button type="button" class="step" data-by="-1" aria-label="One step back"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="M10 1 3 8l7 7"/></svg></button>
+    <button type="button" class="step" data-by="1" aria-label="One step on"><svg viewBox="0 0 12 16" aria-hidden="true"><path d="m2 1 7 7-7 7"/></svg></button>
+    <input type="range" min="0" max="{{ run.moments | length }}" value="{{ run.moments | length }}" aria-label="Moment of the run">
+    <span class="clock"></span>
+  </div>
+  <div class="words">
+    <p class="title"><b>{{ last.title }}</b> <span>{{ last.sub }}</span></p>
+    <p class="says">{{ last.says }}</p>
+  </div>
+  {{ caller() }}
+</div>
+{% endmacro %}
+
+{% macro bar(shares) %}
+<p class="bar">{% for many, words, kind in shares %}<span class="{{ kind }}" style="flex-grow: {{ many }}"><b>{{ "{:,}".format(many) }}</b> {{ words }}</span>{% endfor %}</p>
+{% endmacro %}
+
+{% macro side(which, name, words) %}
+<p class="{{ which }}"><b>{{ name }}</b> <span>{{ words }}</span></p>
+{% endmacro %}
+
+{% block picture %}
+<nav class="which" aria-label="Runs">
+  <a href="#places"><b>Archaeological places</b> <span>62 steps, 8 minutes</span></a>
+  <a href="#anatomy"><b>Mouse and human anatomy</b> <span>18 steps, 36 minutes</span></a>
+</nav>
+
+{% set run = runs.places %}
+<div class="run" id="places" data-run="places">
+  {% call player(run) %}
+  {{ bar([(run.moments[-1].pairs[0], "pairs kept", ""), (run.moments[-1].pairs[1], "asked about, left out", "open")]) }}
+  {% endcall %}
+  <div class="drawing places">
+    <div class="sides">
+      {{ side("left", run.left.name, '<span data-count="0">%s</span> of %s concepts opened' | format(run.moments[-1].counts[0], run.left.concepts | length)) }}
+      {{ side("right", run.right.name, '<span data-count="1">%s</span> of %s concepts opened' | format(run.moments[-1].counts[1], run.right.count)) }}
+    </div>
+    <div role="img" aria-label="The run at its end. Pairs that were kept: {% for pair in run.pairs if pair.kept %}{{ run.left.concepts[pair.left][0] }} with {{ run.right.concepts[pair.right] }}{{ ", " if not loop.last else "." }}{% endfor %} Looked at and left out: {% for pair in run.pairs if not pair.kept %}{{ run.left.concepts[pair.left][0] }} with {{ run.right.concepts[pair.right] }}{{ ", " if not loop.last else "." }}{% endfor %}">
+      <div class="large">{{ run.large }}</div>
+      <div class="small">{{ run.small }}</div>
+    </div>
+  </div>
+  <div class="detail">
+    <div class="list log" tabindex="0" role="region" aria-label="All steps">
+      {% for moment in run.moments %}
+      {% if loop.index in run.chapters %}
+      <h2>{{ moment.title }}</h2>
+      {% endif %}
+      <p class="row" data-step="{{ loop.index }}"><span class="number">{{ loop.index }}</span> <span>{{ moment.says }}</span></p>
+      {% endfor %}
+    </div>
+  </div>
+  <script type="application/json">{{ run.moments | tojson }}</script>
+</div>
+
+{% set run = runs.anatomy %}
+<div class="run" id="anatomy" data-run="anatomy" data-src="/matching/anatomy.json">
+  {% call player(run) %}
+  {{ bar([(run.moments[-1].pairs - run.wrong, "in the reference", ""), (run.wrong, "not in it", "wrong"), (run.missed | length, "missing", "open")]) }}
+  {% endcall %}
+  <div class="drawing anatomy">
+    <div class="sides">
+      {{ side("left", run.left.name, '<span data-count="done">%s</span> of %s classes done' | format("{:,}".format(run.things | length), "{:,}".format(run.things | length))) }}
+      <p class="sum"><b data-count="pairs">{{ "{:,}".format(run.pairs) }}</b> pairs</p>
+      {{ side("right", run.right.name, "{:,} classes".format(run.right.classes | length)) }}
+    </div>
+    <div role="img" aria-label="The run at its end: a thread for each of the {{ "{:,}".format(run.pairs) }} pairs. The parts of the mouse ontology, with the number of their pairs, are listed below.">
+      <div class="large">{{ run.large }}</div>
+      <div class="small">{{ run.small }}</div>
+    </div>
+  </div>
+  <div class="detail" hidden>
+    <div class="list" tabindex="0" role="region" aria-label="Classes and pairs"></div>
+    <p class="hint"></p>
+  </div>
+</div>
+{% endblock %}

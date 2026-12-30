@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- An S that is one statement: two nodes and the relation between them.
+       The filled node is what the ontology says, the open one what is proposed.
+       The lines lie on the pixels of a 16-pixel tab icon. The mark in the
+       header is this one without its tile: change src/base.html with it. -->
+  <rect width="32" height="32" rx="7" fill="#123a7c"/>
+  <path d="M23 8H14a4 4 0 0 0 0 8h4a4 4 0 0 1 0 8H12.6" stroke="#fff" stroke-width="4"/>
+  <circle cx="23" cy="8" r="4.2" fill="#fff"/>
+  <circle cx="9.2" cy="24" r="3.4" stroke="#ffc078" stroke-width="2.7"/>
+</svg>

@@ -1,0 +1,70 @@
+# Builds the project page and publishes it on GitHub Pages:
+# https://semantic-agent.github.io/
+#
+# It runs on every push to main, and by hand from the Actions tab.
+#
+# One setting of the repository on GitHub must be right, or the job fails:
+# Settings, Pages, "Build and deployment": the source is "GitHub Actions".
+#
+# The documentation at /Semantic-Agent/ is not built here. The repository
+# Semantic-Agent publishes it by itself, with every release.
+
+name: Publish the project page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Two pushes in a row are published one after the other, the last one last.
+concurrency:
+  group: pages
+
+jobs:
+  publish:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    steps:
+      # Each action is named by the full hash of one commit, with its version
+      # beside it, so that what runs here cannot be changed by moving a tag.
+      - name: Check that GitHub Pages is switched on
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Fetch the files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Install Tailwind CSS
+        run: npm ci
+
+      # uv takes oxie in the version that uv.lock names.
+      - name: Build the site
+        run: uv run --locked build.py
+
+      - name: Pack the site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: docs
+
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,28 @@
+{# Pieces that several pages use. #}
+
+{# A tree that opens towards the right, one of build.py's draw_fans(). The caller
+   gets each leaf and puts its name, or anything else, at the end of its strand. #}
+{% macro fan(it, kind) %}
+<div class="fan {{ kind }}" style="--rows: {{ it.rows }}">
+  {{ it.svg }}
+  <div class="ends">
+    {% for leaf in it.leaves %}
+    <div class="end" style="--size: {{ leaf.rows }}">{{ caller(leaf) }}</div>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}
+
+{# What search engines and other sites are told about a page. The picture is made by make_preview.py. #}
+{% macro meta(title, about, url) %}
+<meta name="description" content="{{ about | e }}">
+<meta property="og:title" content="{{ title | e }}">
+<meta property="og:description" content="{{ about | e }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ site_url }}/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Semantic-Agent, a knowledge agent for ontology engineering. Below it, the life of the Mona Lisa as three events in CIDOC CRM: Production, Purchase and Move.">
+<meta name="twitter:card" content="summary_large_image">
+{% endmacro %}

@@ -1,0 +1,12 @@
+{# /changes/: the text is source/changes.md. #}
+{% extends "topic.html" %}
+{% set name = "changes" %}
+
+{% block picture %}
+{# The branch of the cheeses passes behind the sheet; one strand of it leads there. #}
+<div class="behind" aria-hidden="true">
+  <svg viewBox="0 0 1000 40" preserveAspectRatio="none">{% for place in range(5) %}<path d="M0 {{ 4 + 8 * place }}H1000"/>{% endfor %}</svg>
+  <svg viewBox="0 0 1000 300" preserveAspectRatio="none"><path class="it" d="M0 296H760C880 296 880 60 1000 60"/></svg>
+</div>
+{% include "proposal.html" %}
+{% endblock %}

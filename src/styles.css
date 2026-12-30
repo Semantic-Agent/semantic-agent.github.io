@@ -1,0 +1,2467 @@
+/* Compiled by "npm run build:css" into docs/styles.css.
+ *
+ * The idea: an ontology is a tree, and every class in it is a strand that runs
+ * back to the root. The drawings on the pages are made of such strands by
+ * strands.py. Each colour has one meaning:
+ *
+ *   blue         what the ontology states
+ *   apricot      what is only proposed; nothing else on the site is apricot
+ *   light blue   what one types, and what the tool printed
+ *
+ * They are close to the blue and the amber of the paper's figures. To change
+ * them, change the two lists below and source/static/favicon.svg.
+ *
+ * Tailwind CSS v4 is here for the pages made from the templates inside oxie
+ * (posts, the blog index). The other pages are plain CSS, below. */
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "../docs/**/*.html";
+
+@font-face {
+  font-family: "Commissioner";
+  src: url("/fonts/commissioner.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: oblique 0deg 12deg;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reddit Mono";
+  src: url("/fonts/reddit-mono.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Commissioner", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Reddit Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+:root {
+  /* The opening of a page, the menu and the footer, in light and in dark mode. */
+  --ground: #123a7c;
+  --strand: #a9c8f2;
+  --proposed: #ffc078;
+  --dark: #0a2148; /* text on the light colours */
+  --screen: #1c1d21; /* the terminal */
+
+  /* The page itself. */
+  --paper: #ffffff;
+  --ink: #0a2148;
+  --quiet: #4b5a75;
+  --line: #1f57a8;
+  --proposed-line: #c96a10;
+  --printed: #e2ecfa;
+  --gutter: max(clamp(1.25rem, 4vw, 3.5rem), calc((100vw - 90rem) / 2));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #081226;
+    --ink: #e8eefa;
+    --quiet: #a7b6d2;
+    --line: #8db5ee;
+    --proposed-line: #ffc078;
+    --printed: #13274d;
+  }
+}
+
+/* ---- Everywhere ------------------------------------------------------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.55 var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  em,
+  cite {
+    font-style: oblique 12deg;
+  }
+  code {
+    font-size: 0.92em;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .skip,
+  .aside {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .skip:focus {
+    z-index: 2;
+    left: 1rem;
+    top: 1rem;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    padding: 0.5rem 1rem;
+    background: #fff;
+    color: var(--dark);
+  }
+
+  /* On the blue ground the same parts take other colours. */
+  .ground {
+    --ink: #fff;
+    --quiet: var(--strand);
+    --line: var(--strand);
+    --proposed-line: var(--proposed);
+    --printed: var(--dark);
+    background: var(--ground);
+    color: #fff;
+  }
+
+  /* ---- The menu ---- */
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem var(--gutter);
+  }
+  .top .name {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .top svg {
+    height: 1.75rem;
+    width: auto;
+  }
+  .top .ring-end {
+    stroke: var(--proposed);
+  }
+  .top nav a:hover,
+  .top nav [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+  @media (width >= 72rem) {
+    .menu {
+      display: none;
+    }
+    #menu {
+      display: flex;
+      position: static;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: visible;
+      font-size: 1.0625rem;
+    }
+    #menu div {
+      display: flex;
+      gap: 1.5rem;
+    }
+    #menu div + div {
+      margin-left: 1.5rem;
+      padding-left: 1.5rem;
+      border-left: 1.5px solid var(--strand);
+    }
+  }
+  @media (width < 72rem) {
+    .menu {
+      border: 2px solid currentColor;
+      padding: 0.25rem 0.9rem;
+      font-weight: 600;
+    }
+    #menu {
+      position: fixed;
+      inset: 0 0 auto;
+      width: 100%;
+      max-width: none;
+      max-height: 100%;
+      margin: 0;
+      padding: 1.25rem var(--gutter) 2rem;
+      border: 0;
+      box-shadow: 0 0 0 100vmax rgb(10 33 72 / 0.6);
+    }
+    #menu a {
+      display: block;
+      width: fit-content;
+      padding-block: 0.4rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+    #menu div + div {
+      margin-top: 1rem;
+    }
+    #menu div + div a {
+      font-size: 1.125rem;
+      font-weight: 400;
+    }
+    #menu .menu {
+      position: absolute;
+      top: 1.125rem;
+      right: var(--gutter);
+    }
+  }
+
+  /* ---- The footer ---- */
+
+  .foot {
+    margin-top: auto;
+    padding: clamp(2.5rem, 5vw, 4rem) var(--gutter) 2rem;
+    font-size: 1rem;
+  }
+  .foot nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+    gap: 2rem;
+  }
+  .foot h2 {
+    margin-bottom: 0.4rem;
+    color: var(--quiet);
+  }
+  .foot nav a {
+    display: block;
+    width: fit-content;
+    padding-block: 0.2rem;
+  }
+  .foot nav a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  .foot > p {
+    margin-top: 2.5rem;
+  }
+
+  /* ---- Text, on every page made here ---- */
+
+  :is(.home, .topic, .figures, .lost, .foot) :is(p, td, .lost li) a:not(.button) {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  :is(.home, .topic, .figures, .lost, .foot) :is(p, td, .lost li) a:not(.button):hover {
+    text-decoration-thickness: 3px;
+  }
+  :is(.home, .topic) > section:not(.hero),
+  .ways {
+    padding: clamp(3.5rem, 6.5vw, 6rem) var(--gutter) 0;
+  }
+  :is(.home, .topic) > section:last-of-type {
+    padding-bottom: clamp(3.5rem, 6.5vw, 6rem);
+  }
+  :is(.home, .topic) h2 {
+    font-size: clamp(1.75rem, 2.6vw, 2.375rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+    font-variation-settings: "FLAR" 100;
+  }
+  :is(.home, .topic) h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  :is(.home, .topic) p {
+    max-width: 40rem;
+  }
+  .topic :where(p, .highlight, table) + :where(p, .highlight, table, .two) {
+    margin-top: 1.5rem;
+  }
+  .topic :where(p, .two) + h3 {
+    margin-top: 2.5rem;
+  }
+
+  /* What one types, and what the tool answers. */
+  .highlight pre {
+    background: var(--printed);
+    padding: 1.1rem 1.4rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .highlight b {
+    font-weight: 700;
+  }
+  .nb {
+    white-space: nowrap;
+  }
+
+  :where(.home, .topic) :is(button, .button) {
+    display: inline-block;
+    border: 2px solid currentColor;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  :is(.home, .topic) button[hidden] {
+    display: none;
+  }
+
+  /* Posts, and the page for an address that does not exist. */
+  .page {
+    width: 100%;
+    max-width: 46rem;
+    margin-inline: auto;
+    padding: 3.5rem 1.25rem 5rem;
+  }
+  .lost h1 {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    font-variation-settings: "FLAR" 100;
+  }
+  .lost ul {
+    margin-top: 1.25rem;
+  }
+  .lost li a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-weight: 600;
+  }
+
+  /* The heading on the left, what it is about on the right. */
+  .split,
+  .two {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem 3rem;
+  }
+  @media (width >= 48rem) {
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .topic .two > p {
+    margin: 0;
+  }
+  @media (width >= 64rem) {
+    .split {
+      grid-template-columns: 30% minmax(0, 1fr);
+    }
+  }
+
+  /* ---- A tree that opens towards the right, the names at its tips ---- */
+
+  .fan {
+    position: relative;
+    height: calc(var(--rows) * var(--row));
+  }
+  .fan > svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--tip);
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.7;
+    animation: grow 0.9s ease-out;
+  }
+  .fan path {
+    vector-effect: non-scaling-stroke;
+  }
+  .fan .it {
+    stroke: var(--proposed-line);
+    stroke-width: 3.4;
+    transition: stroke 0.4s 0.3s, opacity 0.4s 0.3s;
+  }
+  .ends {
+    margin-left: calc(var(--tip) + 0.75rem);
+    margin-right: var(--gutter);
+  }
+  .end {
+    height: calc(var(--size) * var(--row));
+  }
+  @keyframes grow {
+    from {
+      clip-path: inset(-1rem 100% -1rem -100vw);
+    }
+    to {
+      clip-path: inset(-1rem 0 -1rem -100vw);
+    }
+  }
+
+  /* In a wide window the bends stay where the text is, and the lines get longer. */
+  @media (width >= 90rem) {
+    .hero .fan > svg {
+      left: calc(50vw - 45rem);
+      width: calc(var(--tip) - 50vw + 45rem);
+    }
+  }
+
+  /* ---- The opening of a page ---- */
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+    overflow: clip;
+  }
+  .hero .intro {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.5rem, 4vw, 3.25rem) var(--gutter) 2.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(min(2.5rem, 11.4vw), 4.4vw, 4rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    font-variation-settings: "FLAR" 100;
+  }
+  .hero .intro > p {
+    max-width: 33rem;
+    margin-top: 1.4rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  /* The home page: what the tool is, a chat, and below them what the agent wrote. */
+  .home h1 b {
+    display: block;
+    font-weight: inherit;
+    white-space: nowrap;
+  }
+  .home h1 > span:last-child {
+    display: block;
+    color: var(--strand);
+    font-weight: 400;
+  }
+
+  /* The chat, in a terminal. */
+  .chat {
+    grid-area: 2 / 1;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    row-gap: 1.25rem;
+  }
+  .terminal,
+  .chat .source {
+    position: relative;
+    margin-inline: var(--gutter);
+  }
+  /* A window as on a Mac, with its three buttons. */
+  .terminal {
+    max-width: 43.4rem;
+    overflow: hidden;
+    border-radius: 0.7rem;
+    background: var(--screen);
+    box-shadow:
+      0 0 0 1px #0b0c0f,
+      0 0.4rem 1rem rgb(3 10 26 / 0.35),
+      0 1.4rem 3.2rem rgb(3 10 26 / 0.5);
+    font: 400 0.875rem/1.5 var(--font-mono);
+  }
+  .terminal::after {
+    content: ""; /* the light edge of the window */
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .terminal .titlebar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0.4rem 0.8rem;
+    border-bottom: 1px solid #0b0c0f;
+    background: linear-gradient(#45474d, #393b40);
+    color: #d5d7dc;
+    font: 600 0.875rem/1.4 var(--font-sans);
+  }
+  .titlebar span {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .titlebar i {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25);
+  }
+  .titlebar i:nth-child(2) {
+    background: #febc2e;
+  }
+  .titlebar i:nth-child(3) {
+    background: #28c840;
+  }
+  .screen {
+    padding: 0.8rem 0.9rem 0.9rem;
+    color: #dbe7f8;
+    overflow-wrap: anywhere;
+  }
+  .terminal p {
+    max-width: none;
+  }
+  .screen :is(p, li) {
+    white-space: pre-wrap;
+    text-wrap: wrap;
+  }
+  .screen :is(kbd, code) {
+    font: inherit;
+  }
+  .screen kbd {
+    color: #fff;
+  }
+  .screen .prompt {
+    color: var(--strand);
+    font-weight: 600;
+  }
+  .screen code {
+    color: var(--strand);
+    font-weight: 600;
+  }
+  .screen .after {
+    margin-top: 1.5em; /* an empty line */
+  }
+  /* The calls scroll as in a terminal. The column runs from the bottom up, so that
+   * the newest one is in view; the margin lets the first ones begin at the top. */
+  .screen .calls {
+    display: flex;
+    flex-direction: column-reverse;
+    height: 10.5em; /* seven lines */
+    overflow-y: auto;
+    color: #8fabd6;
+  }
+  /* As on a Mac, the bar shows only while one is there, and it has no arrows. */
+  .calls {
+    --bar: transparent;
+  }
+  .calls:is(:hover, :focus-visible) {
+    --bar: #6b6e78;
+  }
+  .calls::-webkit-scrollbar {
+    width: 0.4375rem;
+  }
+  .calls::-webkit-scrollbar-thumb {
+    border-radius: 1rem;
+    background: var(--bar);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    .calls {
+      scrollbar-width: thin;
+      scrollbar-color: var(--bar) transparent;
+    }
+  }
+  .calls ul {
+    margin-bottom: auto;
+  }
+  .calls li {
+    overflow: hidden;
+  }
+  .screen b {
+    color: var(--proposed);
+    font-weight: 700;
+  }
+  .reply i {
+    display: inline-block;
+    width: 1ch;
+    height: 1.25em;
+    vertical-align: -0.25em;
+    background: #dbe7f8;
+  }
+  .chat .source {
+    color: var(--strand);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  /* The life of the painting: a strand runs from it to each event. What the question
+   * names is white, what is from the ontology light blue, what the agent made of it apricot. */
+  .life {
+    grid-area: 3 / 1;
+    position: relative;
+    margin: 2.25rem var(--gutter) 0;
+    color: #fff;
+    line-height: 1.35;
+  }
+  .life small {
+    color: var(--strand);
+    font-size: 0.9375rem;
+  }
+  .life b {
+    font-weight: 600;
+  }
+  .life > p b {
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .life .event {
+    display: block;
+    color: var(--proposed);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-variation-settings: "FLAR" 100;
+  }
+  .life .event small {
+    font-weight: 400;
+    letter-spacing: 0;
+    font-variation-settings: normal;
+  }
+  .life .link small {
+    display: block;
+    margin-top: 0.3rem;
+  }
+  /* In a narrow window the events stand below each other, and the strands run down beside them. */
+  .life li {
+    position: relative;
+    height: var(--tall);
+    padding: 0.6rem 0 0 2.4rem;
+    --tall: 7.7rem;
+    --above: 0rem;
+  }
+  .life li:first-child {
+    --tall: 10.6rem;
+  }
+  .life li:nth-child(2) {
+    --above: 10.6rem;
+  }
+  .life li:nth-child(3) {
+    --above: 18.3rem;
+  }
+  .life li::before {
+    content: "";
+    position: absolute;
+    top: calc(-1 * var(--above));
+    left: calc((2 - var(--n)) * 0.4rem);
+    width: calc(1.8rem - (2 - var(--n)) * 0.4rem);
+    height: calc(var(--above) + 1.4rem);
+    border: solid var(--proposed);
+    border-width: 0 0 2px 2px;
+    border-bottom-left-radius: 0.6rem;
+  }
+  /* In a wide one they stand side by side. The strands start where the name of the
+   * painting ends, and the one that turns down first is the lowest. */
+  @media (width >= 46rem) {
+    .life {
+      --start: 7.6rem;
+      --events: 8.5rem;
+      display: grid;
+      grid-template-columns: var(--events) minmax(0, 1fr);
+    }
+    .life > p small {
+      display: block;
+      max-width: 7rem;
+    }
+    .life ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      white-space: nowrap;
+    }
+    .life li,
+    .life li:nth-child(n) {
+      --tall: auto;
+      padding: 2.9rem 0 0;
+    }
+    .life li::before {
+      top: calc(0.75rem + (2 - var(--n)) * 0.45rem);
+      left: auto;
+      right: calc(100% - 1.1rem);
+      width: calc(var(--n) * 100% + var(--events) - var(--start) + 1.1rem);
+      height: calc(2rem - (2 - var(--n)) * 0.45rem);
+      border-width: 2px 2px 0 0;
+      border-radius: 0 0.9rem 0 0;
+    }
+  }
+
+  @media (width < 26rem) {
+    .screen {
+      padding-inline: 0.55rem;
+      font-size: 0.8125rem;
+    }
+  }
+  /* It is read out once, in under five seconds. A terminal prints a line at once, and the
+   * tool says that it is working until then. The reply has its room from the start, so that the
+   * window keeps its size. Then the strands grow from the painting to its events. */
+  .calls li {
+    animation: unprinted 0.01s var(--at, 0s) backwards;
+  }
+  .calls .working {
+    max-height: 0;
+    color: #dbe7f8;
+    visibility: hidden;
+    animation: working 4s;
+  }
+  .screen .reply {
+    animation: unsaid 0.01s 4s backwards;
+  }
+  .reply i {
+    animation: blink 1.1s 4.2s 4;
+  }
+  .life li > * {
+    animation: come 0.45s calc(4.5s + var(--n) * 0.25s) backwards ease-out;
+  }
+  .life li::before {
+    animation: draw 0.9s 4.1s backwards ease-in-out;
+  }
+  @keyframes unprinted {
+    from,
+    to {
+      max-height: 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes unsaid {
+    from,
+    to {
+      visibility: hidden;
+    }
+  }
+  @keyframes working {
+    from,
+    to {
+      max-height: 3em;
+      visibility: visible;
+    }
+  }
+  @keyframes blink {
+    50%,
+    99% {
+      opacity: 0;
+    }
+    from,
+    49%,
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes come {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes draw {
+    from {
+      clip-path: inset(0 100% 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @media (width >= 72rem) {
+    .hero {
+      --tip: calc(50vw + clamp(4rem, 14.5vw, 13rem));
+    }
+    .hero > * {
+      grid-area: 1 / 1;
+    }
+    .hero .intro {
+      width: calc(50vw - 1rem);
+      padding-right: 0;
+      padding-bottom: 0;
+    }
+    /* So that the strands pass beside it. */
+    .hero:not(.matching) .intro > p {
+      max-width: min(31rem, 0.65 * min(var(--tip), 58rem) - min(var(--gutter), 3.5rem));
+    }
+    .hero.changes .intro > p {
+      max-width: min(33rem, 0.82 * (100vw - var(--gutter) - 33rem) - var(--gutter));
+    }
+    /* The home page: what the tool is on the left, the chat on the right. */
+    .home .hero {
+      --chat: max(48vw, 100vw - var(--gutter) - 43.4rem);
+      padding-bottom: 3.5rem;
+    }
+    .home .hero .intro {
+      align-self: center;
+      padding-top: 0;
+    }
+    .home .hero h1 {
+      font-size: min(4.1vw, 4rem);
+    }
+    .home .hero .intro > p {
+      max-width: min(31rem, var(--chat) - var(--gutter) - 2rem);
+    }
+    .chat {
+      grid-area: 1 / 1;
+      padding-top: 1.75rem;
+    }
+    .chat :is(.terminal, .source) {
+      margin-left: var(--chat);
+    }
+    /* The events stand from where the right column of the page begins. */
+    .home .life {
+      --start: 10.2rem;
+      --events: calc(0.3 * (100vw - 2 * var(--gutter)) + 3rem);
+      grid-area: 2 / 1;
+      margin-top: 2.5rem;
+    }
+    .life > p b {
+      font-size: 2rem;
+    }
+    .life > p small {
+      max-width: none;
+    }
+    .life li,
+    .life li:nth-child(n) {
+      padding-top: 3.4rem;
+    }
+    .life li::before {
+      top: calc(0.9rem + (2 - var(--n)) * 0.5rem);
+      height: calc(2.3rem - (2 - var(--n)) * 0.5rem);
+      border-width: 2.5px 2.5px 0 0;
+    }
+    .life li b {
+      font-size: 1.1875rem;
+    }
+    .life .event {
+      font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+    }
+    .life small,
+    .life .event small {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (width < 72rem) {
+    .home .hero {
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  /* ---- The proposal ---- */
+
+  .proposal {
+    color: var(--proposed);
+    transition: background-color 0.4s 0.3s, color 0.4s 0.3s, box-shadow 0.4s 0.3s;
+  }
+  .proposal .word {
+    font-size: min(6vw, 4.7 * var(--row), 5.25rem);
+    font-weight: 600;
+    line-height: calc(6 * var(--row));
+    letter-spacing: -0.02em;
+    font-variation-settings: "FLAR" 100;
+    white-space: nowrap;
+  }
+  .word small {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 0;
+    letter-spacing: 0;
+  }
+  .proposal .decision {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .proposal #decide:not([hidden]) {
+    display: flex;
+    gap: 0.6rem;
+  }
+  .proposal button {
+    border-color: var(--proposed);
+    padding: 0.3rem 0.9rem;
+  }
+  .proposal button:hover,
+  .proposal [data-decide="accepted"] {
+    background: var(--proposed);
+    color: var(--dark);
+  }
+  .proposal [data-decide="accepted"]:hover {
+    background: transparent;
+    color: var(--proposed);
+  }
+  .proposal #answer {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  /* Accepted, it is a part of the ontology; rejected, its strand is gone. */
+  [data-state="rejected"] .word > span {
+    text-decoration: line-through;
+    text-decoration-thickness: 0.06em;
+  }
+  .proposal:not([data-state="proposed"]) {
+    color: #fff;
+  }
+  .proposal:not([data-state="proposed"]) button {
+    border-color: currentColor;
+  }
+  .proposal:not([data-state="proposed"]) button:hover {
+    background: #fff;
+    color: var(--dark);
+  }
+  .hero:has([data-state="accepted"]) .it {
+    stroke: var(--strand);
+  }
+  .hero:has([data-state="rejected"]) .it {
+    opacity: 0;
+  }
+  /* All of it, on a sheet of its own. */
+  .proposal.whole {
+    align-self: end;
+    width: min(33rem, 100vw - 2 * var(--gutter));
+    margin: 0 var(--gutter) 3rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    background: var(--proposed);
+    color: var(--dark);
+  }
+  .whole code {
+    font-size: 0.9375rem;
+  }
+  .whole .number {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: none;
+  }
+  .proposal.whole .word {
+    margin-top: 0.35rem;
+    font-size: clamp(2.25rem, 12vw, 4.75rem);
+    line-height: 1.2;
+  }
+  .proposal.whole .word + p {
+    margin-top: 0.25rem;
+  }
+  .whole dl {
+    margin-top: 0.75rem;
+  }
+  .whole dt {
+    font-weight: 600;
+  }
+  .whole dd {
+    margin-bottom: 0.6rem;
+  }
+  .whole dd code {
+    display: block;
+    white-space: pre-wrap;
+    font-size: clamp(0.8125rem, 3.7vw, 0.9375rem);
+    line-height: 1.45;
+  }
+  .whole dd b {
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .whole .decision {
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+  .proposal.whole [data-decide] {
+    border-color: var(--dark);
+  }
+  .proposal.whole[data-state="rejected"] [data-decide] {
+    border-color: #fff;
+  }
+  .proposal.whole button {
+    padding: 0.5rem 1.25rem;
+  }
+  .proposal.whole button:hover,
+  .proposal.whole [data-decide="accepted"] {
+    background: var(--dark);
+    color: #fff;
+  }
+  .proposal.whole [data-decide="accepted"]:hover {
+    background: transparent;
+    color: var(--dark);
+  }
+  /* Two lines are kept free, so that nothing moves when the answer changes. */
+  .whole #answer {
+    display: flex;
+    flex: 1 1 13rem;
+    align-items: center;
+    min-height: 2lh;
+  }
+  .proposal.whole[data-state="accepted"] {
+    background: var(--strand);
+    color: var(--dark);
+  }
+  .proposal.whole[data-state="rejected"] {
+    background: var(--ground);
+    box-shadow: inset 0 0 0 2px var(--strand);
+  }
+  .proposal.whole[data-state="rejected"] button:hover {
+    background: #fff;
+    color: var(--dark);
+  }
+  .behind {
+    display: none;
+  }
+  .behind svg {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2.5rem;
+    fill: none;
+    stroke: var(--strand);
+    stroke-width: 1.7;
+  }
+  .behind svg + svg {
+    bottom: 2.5rem;
+    width: calc(100% - var(--gutter) - 33rem);
+    height: 18.75rem;
+  }
+  .behind path {
+    vector-effect: non-scaling-stroke;
+  }
+  .behind .it {
+    stroke: var(--proposed);
+    stroke-width: 3.4;
+    transition: stroke 0.4s 0.3s;
+  }
+  @media (width >= 72rem) {
+    .behind {
+      display: block;
+      position: relative;
+      margin-bottom: 4.5rem;
+    }
+    .proposal.whole {
+      position: relative;
+      justify-self: end;
+      margin-top: clamp(1.5rem, 4vw, 3.25rem);
+    }
+  }
+
+  /* ---- The other openings ---- */
+
+  .fan.wide h2 {
+    font-size: 1.875rem;
+  }
+  .agents .fan {
+    --row: 1.3rem;
+  }
+  .agents .fan h2 {
+    line-height: calc(3.2 * var(--row));
+  }
+  .hero:is(.agents, .models) .fan > svg {
+    stroke-width: 2.2;
+  }
+  .agents .fan .it {
+    stroke-width: 2.8;
+  }
+  .agents .fan p {
+    margin-top: -0.4rem;
+    line-height: 1.4;
+  }
+  .models .fan {
+    --row: 1.25rem;
+  }
+  .models .fan h2 {
+    height: calc(2.2 * var(--row));
+    font-size: 1.375rem;
+    line-height: calc(2.2 * var(--row));
+  }
+  .models .fan p {
+    line-height: 1.4;
+  }
+  .models .fan span {
+    display: block;
+  }
+  .models .fan code {
+    margin-right: 0.6rem;
+    color: var(--strand);
+  }
+  .hero:is(.agents, .models) {
+    padding-bottom: 2.5rem;
+  }
+  @media (width >= 72rem) {
+    .hero:is(.agents, .models) .fan {
+      margin-top: clamp(1rem, 2.5vw, 2rem);
+    }
+  }
+  @media (width < 72rem) {
+    .hero:is(.agents, .models) .ends {
+      margin-left: var(--gutter);
+    }
+    .fan.wide {
+      height: auto;
+    }
+    .fan.wide > svg {
+      display: none;
+    }
+    .fan.wide .end {
+      height: auto;
+      padding-block: 0.6rem;
+    }
+    .fan.wide .end > * {
+      height: auto;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .models .fan h2 {
+      padding: 0.75rem 0 0.75rem;
+    }
+  }
+
+  /* ---- The matching runs that play ---- */
+
+  .which {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0 var(--gutter) 1.5rem;
+  }
+  .which a {
+    flex: 1;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--strand);
+    color: var(--strand);
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .which b {
+    display: block;
+    font-weight: 600;
+  }
+  .which a:is(:hover, [aria-current]) b {
+    color: #fff;
+  }
+  .which a[aria-current] {
+    padding-top: calc(0.6rem - 3px);
+    border-top: 4px solid #fff;
+  }
+
+  /* The words, the drawing and the list stand one below the other, or in a wide
+   * window the words and the list beside the drawing. */
+  .run {
+    --faint: rgb(169 200 242 / 0.28);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 0 var(--gutter) clamp(2rem, 4vw, 3rem);
+    /* An address that names a run shows what stands above it too. */
+    scroll-margin-top: 7rem;
+  }
+  .run[hidden] {
+    display: none;
+  }
+  .run p {
+    max-width: none;
+    margin: 0;
+  }
+  .run code {
+    color: var(--strand);
+  }
+  .waiting :is(.title, .says, .bar, .sides, .thread, .count, .kept, .asked) {
+    visibility: hidden;
+  }
+  .waiting * {
+    transition: none !important;
+  }
+
+  .controls:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .controls button {
+    padding: 0.3rem 0.75rem;
+    border-color: #fff;
+  }
+  .controls .play {
+    min-width: 6.75rem;
+    background: #fff;
+    color: var(--dark);
+  }
+  .controls button:hover {
+    background: var(--strand);
+    color: var(--dark);
+  }
+  .controls .step svg {
+    width: 0.75rem;
+    height: 1.4em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+  }
+  .controls [aria-disabled="true"] {
+    opacity: 0.45;
+  }
+  .clock {
+    color: var(--strand);
+    font: 400 0.875rem/1 var(--font-mono);
+    white-space: nowrap;
+  }
+  .controls .clock {
+    margin-left: auto;
+  }
+  .controls input {
+    order: 1;
+    flex: 1 0 100%;
+    min-width: 0;
+    height: 1.75rem;
+    appearance: none;
+    background: linear-gradient(to right, #fff calc(100% * var(--done, 1)), var(--strand) 0) center / 100% 2px no-repeat;
+    cursor: pointer;
+  }
+  .controls input::-webkit-slider-thumb {
+    appearance: none;
+    width: 0.625rem;
+    height: 1.5rem;
+    background: #fff;
+  }
+  .controls input::-moz-range-thumb {
+    border: 0;
+    border-radius: 0;
+    width: 0.625rem;
+    height: 1.5rem;
+    background: #fff;
+  }
+
+  /* Room for the longest text, so that nothing below moves. */
+  .words {
+    min-height: 12.75rem;
+  }
+  .title {
+    padding-top: 1rem;
+    color: var(--strand);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .title b {
+    display: block;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .says {
+    padding-top: 0.5rem;
+    line-height: 1.4;
+  }
+  .bar {
+    display: flex;
+    gap: 3px;
+    min-height: 4.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .bar span {
+    flex-basis: 4.6rem;
+    border-top: 0.5rem solid var(--proposed);
+    padding-top: 0.3rem;
+    transition: flex-grow 0.4s;
+  }
+  .bar b {
+    display: block;
+    font-weight: 700;
+  }
+  .bar .open {
+    border-image: repeating-linear-gradient(90deg, var(--strand) 0 3px, transparent 3px 8px) 8 0 0;
+  }
+  .bar .none {
+    border-color: var(--strand);
+  }
+  .bar .wrong {
+    border-color: #fff;
+  }
+
+  .sides {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--strand);
+    font-size: 1rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .sides p {
+    flex: 1;
+    min-height: 4.4rem;
+  }
+  .sides b {
+    display: block;
+    color: #fff;
+    font: 600 1.125rem/1.4 var(--font-mono);
+  }
+  .sides .right {
+    text-align: right;
+  }
+  .sides .sum {
+    flex: 0 1 auto;
+    text-align: center;
+  }
+  @media (width < 24rem) {
+    .sides {
+      font-size: 0.875rem;
+    }
+    .anatomy .sides .left {
+      flex-grow: 1.4;
+    }
+    .controls .step {
+      padding-inline: 0.55rem;
+    }
+    .controls .clock {
+      font-size: 0.8125rem;
+    }
+  }
+  .sides .sum b {
+    color: var(--proposed);
+    font: 700 1.5rem/1.1 var(--font-sans);
+  }
+
+  .drawing :is(.large, .small) {
+    position: relative;
+  }
+  .drawing svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: var(--strand);
+    stroke-width: 1.2;
+  }
+  .drawing text {
+    fill: #fff;
+    stroke: none;
+    font-weight: 600;
+  }
+  .drawing .right,
+  .drawing .right text {
+    text-anchor: end;
+  }
+  .drawing :is(path, text) {
+    transition: opacity 0.35s, stroke 0.35s, stroke-width 0.35s;
+  }
+  .drawing .large {
+    display: none;
+  }
+  .drawing .small {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  /* The small run: what is not opened yet, what the agent looks at in this
+   * step, and an ontology that it reads or searches as a whole. */
+  .drawing .rest {
+    stroke-width: 0.5;
+    opacity: 0.4;
+  }
+  .places path.yet {
+    opacity: 0.35;
+  }
+  .places :is(text, .asked, .kept).yet {
+    opacity: 0;
+  }
+  .places path.on {
+    stroke: #fff;
+    stroke-width: 2.6;
+  }
+  .places text {
+    fill: var(--strand);
+  }
+  .places text.on,
+  .ended .places text {
+    fill: #fff;
+  }
+  .places .all.on > .rest,
+  .places .all.on:not(:has(.rest)) > .yet {
+    opacity: 0.85;
+  }
+  .places .asked {
+    stroke-width: 1.6;
+    stroke-dasharray: 5 5;
+  }
+  .places :is(.kept, .kept.on) {
+    stroke: var(--proposed);
+    stroke-width: 3.4;
+  }
+
+  /* The large run: a bundle of strands for each part, and a thread for each pair. */
+  .anatomy svg {
+    stroke-width: 0.7;
+  }
+  .anatomy .count {
+    fill: var(--proposed);
+    font-weight: 400;
+  }
+  .anatomy .left .bundle {
+    cursor: pointer;
+  }
+  .anatomy .left .bundle:hover text {
+    text-decoration: underline;
+  }
+  .anatomy .busy .bundle:not(.on) > path {
+    opacity: 0.4;
+  }
+  .anatomy .busy .bundle:not(.on) > text {
+    fill: var(--strand);
+    font-weight: 400;
+  }
+  .anatomy :is(.thread, .past, .same, .kept) {
+    stroke: var(--proposed);
+  }
+  .anatomy .thread {
+    opacity: 0.4;
+  }
+  .anatomy .busy :is(.thread, .past) {
+    opacity: 0.1;
+  }
+  .anatomy .thread.yet {
+    opacity: 0;
+  }
+  .anatomy .same {
+    opacity: 0.4;
+  }
+  .anatomy path:is(.same.fresh, .kept) {
+    stroke-width: 1;
+    opacity: 0.95;
+  }
+  .anatomy path.maybe {
+    stroke-width: 0.6;
+    opacity: 0.6;
+  }
+  .anatomy .gone {
+    stroke: #fff;
+    stroke-width: 0.9;
+  }
+  .anatomy .missed {
+    stroke-width: 0.9;
+    stroke-dasharray: 2 5;
+  }
+  .anatomy .busy .gone {
+    stroke-dasharray: 5 5;
+    stroke-width: 2;
+  }
+  .anatomy path.one {
+    stroke-width: 3.2;
+    opacity: 1;
+  }
+  .anatomy path.one:is(.maybe, .close) {
+    stroke: #fff;
+    stroke-width: 2;
+  }
+  .anatomy path.one.close {
+    stroke-dasharray: 5 5;
+  }
+  .drawing .grow {
+    animation: cross 0.6s ease-out;
+  }
+  @keyframes cross {
+    from {
+      clip-path: inset(-20px 100% -20px 0);
+    }
+    to {
+      clip-path: inset(-20px 0 -20px 0);
+    }
+  }
+  .tag {
+    position: absolute;
+    z-index: 1;
+    /* Two of them have room beside each other between the ends of the threads. */
+    max-width: 15.5%;
+    padding: 0.1rem 0.4rem;
+    background: #fff;
+    color: var(--dark);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .tag.right {
+    max-width: 23%;
+  }
+  .tag.right.many {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tag.right.kept {
+    background: var(--proposed);
+  }
+
+  /* The list: a row for each step, part, class or pair. */
+  .detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .detail[hidden] {
+    display: none;
+  }
+  .list {
+    height: 24rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--strand) transparent;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .hint {
+    color: var(--strand);
+    font-size: 0.9375rem;
+  }
+  .fast .hint {
+    font-size: 0;
+  }
+  .fast .hint::after {
+    content: attr(data-fast);
+    font-size: 0.9375rem;
+  }
+  .topic .list h2 {
+    margin: 0;
+    padding: 0.9rem 0 0.35rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+    font-variation-settings: normal;
+  }
+  .topic .list h2:first-child {
+    padding-top: 0;
+  }
+  .list .row {
+    border-top: 1px solid var(--faint);
+  }
+  .list :is(button, p).row,
+  .list summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    overflow-wrap: break-word;
+    padding: 0.4rem 0.5rem 0.4rem 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .list button.row {
+    border-width: 1px 0 0;
+    font-weight: 400;
+    line-height: inherit;
+  }
+  .list summary {
+    position: relative;
+    padding-left: 1rem;
+    cursor: pointer;
+  }
+  .list summary::before {
+    content: "";
+    position: absolute;
+    left: 0.1rem;
+    top: 0.75rem;
+    border: 0.3rem solid transparent;
+    border-left-color: var(--strand);
+  }
+  .list [open] > summary::before {
+    left: 0;
+    top: 0.85rem;
+    border-color: var(--strand) transparent transparent;
+  }
+  .list :is(summary, button.row):hover {
+    background: var(--dark);
+  }
+  .list :focus-visible {
+    outline-offset: -3px;
+  }
+  .list [open] > summary {
+    font-weight: 600;
+  }
+  .list .to {
+    color: var(--strand);
+  }
+  .list .to.kept {
+    color: var(--proposed);
+  }
+  .list .to b {
+    color: var(--proposed);
+    font-weight: 600;
+  }
+  .list em {
+    display: block;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  /* The heading says so already. */
+  [data-kind="check"] em {
+    display: none;
+  }
+  .inside {
+    padding: 0 0.5rem 0.8rem 1rem;
+  }
+  .inside .head {
+    color: var(--strand);
+  }
+  .inside .why {
+    padding-top: 0.6rem;
+  }
+  .alike li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5rem 2.2rem;
+    gap: 0.6rem;
+    padding: 0.15rem 0;
+  }
+  .alike i {
+    height: 0.5rem;
+    margin-top: 0.45rem;
+    background: linear-gradient(currentColor, currentColor) 0 / calc(100% * var(--share)) no-repeat var(--faint);
+  }
+  .alike small {
+    text-align: right;
+    font: 400 0.875rem/1.45 var(--font-mono);
+  }
+  .alike .far {
+    grid-column: 2 / -1;
+  }
+  .alike li.kept {
+    color: var(--proposed);
+    font-weight: 700;
+  }
+  .alike li.kept span::before {
+    content: "= ";
+  }
+  /* Before the model has answered. */
+  .asking :is(.to, .why, h2 ~ h2, li:has(.far)) {
+    display: none;
+  }
+  .asking .alike li.kept {
+    color: inherit;
+    font-weight: 400;
+  }
+  .asking .alike li.kept span::before {
+    content: none;
+  }
+
+  .topic .list.log button.row {
+    grid-template-columns: 1.5rem 1fr;
+    color: var(--strand);
+  }
+  .log .number {
+    text-align: right;
+    font: 400 0.875rem/1.45 var(--font-mono);
+  }
+  .log p.row {
+    grid-template-columns: 1.5rem 1fr;
+  }
+  .topic .list.log button.row[aria-current] {
+    background: #fff;
+    color: var(--dark);
+    font-weight: 600;
+  }
+  .topic .list.log button.yet:not(:hover) {
+    opacity: 0.8;
+  }
+
+  @media (width >= 37.5rem) {
+    .words {
+      min-height: 10rem;
+    }
+    .sides p {
+      min-height: 0;
+    }
+    .controls:not([hidden]) {
+      flex-wrap: nowrap;
+    }
+    .controls input {
+      order: 0;
+      flex: 1 1 0;
+      margin-inline: 0.25rem;
+    }
+  }
+  @media (width >= 60rem) {
+    .drawing .large {
+      display: block;
+    }
+    .drawing .small {
+      display: none;
+    }
+  }
+  @media (width >= 60rem) and (width < 78rem) {
+    .words {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 2.5rem;
+      min-height: 7rem;
+    }
+    .says {
+      padding-top: 1.1rem;
+    }
+  }
+  @media (width >= 78rem) {
+    .run {
+      grid-template: "drawing player" auto "drawing detail" 1fr / minmax(0, 1fr) clamp(22rem, 29vw, 26rem);
+      gap: 0.75rem 2.25rem;
+    }
+    .run .player {
+      grid-area: player;
+    }
+    .run .detail {
+      grid-area: detail;
+      /* As high as the drawing leaves room. */
+      contain: size;
+    }
+    .run .drawing {
+      grid-area: drawing;
+    }
+    /* The strands on the right end where the words begin. */
+    .run .large {
+      clip-path: inset(-1rem 2px -1rem -100vw);
+    }
+    .run .list {
+      flex: 1;
+      min-height: 0;
+    }
+    .controls .clock {
+      font-size: 0.8125rem;
+    }
+    .words {
+      min-height: 12.5rem;
+    }
+    .says {
+      font-size: 1.0625rem;
+    }
+  }
+  @media (width >= 72rem) {
+    .hero.matching .intro {
+      display: grid;
+      grid-template-columns: auto minmax(0, 33rem);
+      justify-content: space-between;
+      align-items: end;
+      gap: 3rem;
+      width: auto;
+      padding-block: 1.25rem 1.75rem;
+      padding-right: var(--gutter);
+    }
+    .hero.matching .intro > p {
+      margin: 0;
+    }
+    .hero.matching > * {
+      grid-area: auto;
+    }
+  }
+
+  /* ---- The home page: how to install ---- */
+
+  /* A block like the terminal, with a switch as on a Mac: the command for uv or the one for pip.
+   * Both are there, one upon the other, so that nothing moves when one switches. */
+  .code {
+    container-type: inline-size;
+    overflow: hidden;
+    border-radius: 0.7rem;
+    background: var(--screen);
+    box-shadow:
+      0 0 0 1px #0b0c0f,
+      0 0.6rem 1.6rem rgb(3 10 26 / 0.22);
+    color: #dbe7f8;
+  }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 1.25rem 0.45rem 0.5rem;
+    border-bottom: 1px solid #0b0c0f;
+    background: linear-gradient(#45474d, #393b40);
+    color: #d5d7dc;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: right;
+  }
+  .tools {
+    display: flex;
+    padding: 2px;
+    border-radius: 0.55rem;
+    background: rgb(0 0 0 / 0.3);
+  }
+  .tools label {
+    position: relative;
+    min-width: 4.25rem;
+    padding: 0.2rem 0.9rem;
+    border-radius: 0.44rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+  }
+  .tools label:hover {
+    color: #fff;
+  }
+  .tools label:has(:checked) {
+    background: #6a6d76;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+    color: #fff;
+  }
+  .tools label:has(:focus-visible) {
+    outline: 3px solid var(--strand);
+    outline-offset: 1px;
+  }
+  .tools input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .either {
+    display: grid;
+  }
+  .either > * {
+    grid-area: 1 / 1;
+  }
+  @media screen {
+    .code:has([value="uv"]:checked) .for-pip,
+    .code:has([value="pip"]:checked) .for-uv {
+      visibility: hidden;
+    }
+  }
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1.25rem 1.6rem 1.4rem;
+  }
+  .command pre {
+    display: flex;
+    flex: 1;
+    gap: 1ch;
+    color: var(--strand);
+    /* As large as the command can be on one line, beside the button. */
+    font-size: clamp(0.8125rem, (100cqw - 10rem) / 31.8, 1.1875rem);
+    line-height: 1.6;
+  }
+  .command code {
+    font-size: inherit;
+    white-space: pre-wrap;
+  }
+  .command b {
+    color: #fff;
+    font-weight: 600;
+  }
+  .command button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: 6.25rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    font-size: 1rem;
+  }
+  .command button:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .command svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  @media (width < 40rem) {
+    .command {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 1.1rem 1rem 1rem;
+    }
+    .command pre {
+      font-size: 0.9375rem;
+    }
+    .toolbar {
+      gap: 0.5rem;
+      padding-right: 1rem;
+      font-size: 0.9375rem;
+    }
+    .tools label {
+      min-width: 3rem;
+      padding-inline: 0.5rem;
+    }
+  }
+  .install .go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+  a.button {
+    border-radius: 0.5rem;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  a.button:hover {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* ---- The home page: the ways into the site ---- */
+
+  .ways a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .ways a:hover {
+    text-decoration-thickness: 4px;
+  }
+  .ways {
+    padding-inline: 0;
+  }
+  @media (width >= 60rem) {
+    .ways {
+      /* The names stand where the right column of the page begins. */
+      --tip: calc(var(--gutter) + 0.3 * (100vw - 2 * var(--gutter)) + 2.25rem);
+    }
+    .ways .fan {
+      --row: 7rem;
+    }
+    .ways .end {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      align-items: center;
+      gap: 2rem;
+    }
+    .ways .fan > svg {
+      stroke-width: 3;
+    }
+  }
+  @media (width < 60rem) {
+    .ways .ends {
+      margin-left: var(--gutter);
+    }
+    .ways .fan .end + .end {
+      margin-top: 1.25rem;
+    }
+    .ways .fan .end p {
+      margin-top: 0.4rem;
+      line-height: 1.5;
+    }
+  }
+
+  /* ---- Tables ---- */
+
+  .topic table {
+    width: 100%;
+    text-align: left;
+  }
+  .topic th {
+    padding: 0 1.5rem 0.4rem 0;
+    color: var(--quiet);
+    font-weight: 400;
+  }
+  .topic td {
+    padding: 0.7rem 1.5rem 0.7rem 0;
+    border-top: 1.5px solid var(--printed);
+    vertical-align: baseline;
+    line-height: 1.4;
+  }
+  .topic td:first-child {
+    font-weight: 600;
+  }
+  .topic :is(th, td):last-child {
+    padding-right: 0;
+  }
+  .topic td a {
+    white-space: nowrap;
+  }
+  .topic td code {
+    overflow-wrap: anywhere;
+  }
+  @media (width < 44rem) {
+    .topic thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .topic :is(table, tbody, tr, td) {
+      display: block;
+    }
+    .topic tr {
+      padding-block: 0.8rem;
+      border-top: 1.5px solid var(--printed);
+    }
+    .topic td {
+      padding: 0.1rem 0;
+      border: 0;
+    }
+    /* Only the table of the agents has a third column. */
+    .topic td:nth-child(3)::before {
+      content: "Accepted only if ";
+      color: var(--quiet);
+    }
+  }
+
+  /* ---- The project's folder ---- */
+
+  .folder {
+    padding: 1.25rem 1.5rem;
+    background: var(--printed);
+  }
+  .folder strong,
+  .folder span {
+    display: block;
+    line-height: 1.45;
+  }
+  .folder span:empty {
+    display: none;
+  }
+  .folder strong {
+    padding-top: 0.45rem;
+    font: 500 1rem/1.5 var(--font-mono);
+  }
+  .folder ul ul {
+    padding-left: 1.75rem;
+  }
+  @media (width >= 40rem) {
+    .folder li {
+      display: grid;
+      grid-template-columns: calc(17rem - var(--in, 0rem)) minmax(0, 1fr);
+      align-items: baseline;
+    }
+    .folder ul ul {
+      --in: 1.75rem;
+      grid-column: 1 / -1;
+    }
+    .folder ul ul ul {
+      --in: 3.5rem;
+    }
+    .folder span {
+      padding-top: 0.45rem;
+    }
+  }
+
+  /* ---- The material of the paper ---- */
+
+  .paper .split p {
+    max-width: none;
+  }
+  .paper .split ul {
+    margin-top: 1rem;
+  }
+  .paper .split li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.5rem;
+    padding-block: 0.35rem;
+  }
+  .paper .split li a {
+    flex: 0 1 19rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+  .paper .split li a:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  /* The way to the next page. */
+  :is(.topic, .figures) > .next {
+    max-width: none;
+    padding: clamp(2rem, 4vw, 3.25rem) var(--gutter);
+    background: var(--strand);
+    color: var(--dark);
+    font-size: clamp(1.625rem, 3vw, 2.625rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.012em;
+    font-variation-settings: "FLAR" 100;
+  }
+
+  /* ---- The two pages with figures: all of them, made small ---- */
+
+  .sheet {
+    padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+    background: var(--ground);
+    color: #fff;
+  }
+  .sheet h1 {
+    font-size: clamp(2.5rem, 6.4vw, 5.75rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-variation-settings: "FLAR" 100;
+  }
+  .sheet > p {
+    max-width: 44rem;
+    margin-top: 1.25rem;
+  }
+  .sheet nav {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .sheet nav a:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  /* A figure is shown whole, on white: its shape is what one knows it by. */
+  .sheet img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0.6rem;
+    border: 0.7rem solid #fff;
+    background: #fff;
+    object-fit: contain;
+  }
+  @media (width < 48rem) {
+    .sheet nav a {
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      padding-block: 0.45rem;
+      line-height: 1.35;
+    }
+    .sheet img {
+      display: none;
+    }
+  }
+  @media (width >= 48rem) {
+    .sheet nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+      gap: 2rem 1.25rem;
+    }
+    .sheet nav a {
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+  }
+
+  /* ---- The figures themselves ---- */
+
+  .body {
+    padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem);
+  }
+  .group {
+    padding-top: clamp(4rem, 8vw, 7rem);
+  }
+  .group > h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 2rem;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.012em;
+    font-variation-settings: "FLAR" 100;
+  }
+  .group > h2 a {
+    font-size: 1.125rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  .group figure {
+    margin-top: clamp(4rem, 8vw, 7rem);
+  }
+  .group h2 + figure {
+    margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .group figcaption {
+    max-width: 44rem;
+    margin-bottom: 1.5rem;
+  }
+  .group h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .group h3 a {
+    margin-right: 0.35rem;
+    padding: 0.05em 0.35em 0.15em;
+    background: var(--printed);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+  }
+  .group h3 a:hover {
+    text-decoration-thickness: 3px;
+  }
+  /* The one that the address names. */
+  .group :target h3 a {
+    background: var(--ground);
+    color: #fff;
+  }
+  .group code {
+    overflow-wrap: break-word;
+  }
+  .open {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  .open button {
+    padding: 0.3rem 0.9rem;
+    background: var(--ground);
+    color: #fff;
+    font-weight: 600;
+  }
+  .open button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+  /* As wide as it can be while the window shows all of it, but never so small
+     that it cannot be read. */
+  .picture {
+    display: block;
+    width: min(100%, max(38rem, (100svh - 3.5rem) * var(--ratio)));
+    cursor: zoom-in;
+  }
+  .long .picture {
+    width: min(100%, 62rem);
+  }
+  .picture img {
+    width: 100%;
+    height: auto;
+  }
+  /* The figures are drawn for white paper. */
+  @media (prefers-color-scheme: dark) {
+    .picture {
+      padding: clamp(0.75rem, 2vw, 1.25rem);
+      background: #fff;
+    }
+  }
+  /* The caption stands beside its figure, and stays there while a long one goes by. */
+  @media (width >= 64rem) {
+    .group figure {
+      display: grid;
+      grid-template-columns: clamp(15rem, 21vw, 19rem) minmax(0, 1fr);
+      gap: clamp(2rem, 3.3vw, 3rem);
+    }
+    .group figcaption {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+  }
+  /* The letters of a long one need more width than is left here. */
+  @media (64rem <= width < 80rem) {
+    .group .long {
+      display: block;
+    }
+    .group .long figcaption {
+      position: static;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  /* ---- A figure in the whole window ---- */
+
+  .viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+  }
+  .viewer[open] {
+    display: grid;
+    grid-template: "title close" auto "stage stage" minmax(0, 1fr) "does does" auto / minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  html:has(.viewer[open]) {
+    overflow: hidden;
+  }
+  .viewer h2 {
+    grid-area: title;
+    padding: 0.6rem 1rem;
+    line-height: 1.3;
+  }
+  .viewer h2 span {
+    font-weight: 600;
+  }
+  .viewer [data-do="close"] {
+    grid-area: close;
+    margin-right: 1rem;
+  }
+  .viewer .does {
+    grid-area: does;
+    display: flex;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0.6rem 1rem;
+  }
+  .viewer .does div {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .viewer button {
+    min-width: 2.5rem;
+    padding: 0.1rem 0.75rem;
+    border: 2px solid currentColor;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .viewer button:hover:not(:disabled) {
+    background: #fff;
+    color: var(--ground);
+  }
+  .viewer button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .stage {
+    grid-area: stage;
+    display: flex;
+    height: 100%;
+    overflow: auto;
+    background: #fff;
+    color: var(--dark);
+    overscroll-behavior: contain;
+  }
+  .stage:focus-visible {
+    outline-offset: -3px;
+  }
+  .stage img {
+    flex: none;
+    max-width: none;
+    height: auto;
+    margin: auto;
+    border: 1rem solid #fff;
+    user-select: none;
+  }
+  .stage.wider {
+    cursor: grab;
+  }
+  .stage.wider:active {
+    cursor: grabbing;
+  }
+  @media (width < 34rem) {
+    /* There is no room for it, and the page shows the whole figure anyway. */
+    .viewer [data-do="whole"] {
+      display: none;
+    }
+    .viewer button {
+      padding-block: 0.3rem;
+    }
+  }
+  /* In a wide window all of it is in one row, which leaves the height to the figure. */
+  @media (width >= 60rem) {
+    .viewer[open] {
+      grid-template: "title does close" auto "stage stage stage" minmax(0, 1fr) / minmax(0, 1fr) auto auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .proposal,
+    .proposal *,
+    .chat *,
+    .life li > *,
+    .life li::before,
+    .it,
+    .fan > svg {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* On paper each caption stays with its figure, and no colour is needed. */
+  @media print {
+    .terminal,
+    .code,
+    .life,
+    a.button {
+      print-color-adjust: exact;
+    }
+    .home .life {
+      padding: 1rem 1rem 1.5rem;
+      background: var(--ground);
+    }
+    .chat .source {
+      margin-top: 1.25rem;
+    }
+    /* The opening is longer than a sheet. */
+    .home .hero {
+      display: block;
+      overflow: visible;
+    }
+    .home .hero .chat {
+      display: block;
+    }
+    .home .hero :is(.terminal, .life),
+    .code {
+      break-inside: avoid;
+    }
+    /* Both commands, one below the other, without the switch. */
+    .toolbar {
+      display: none;
+    }
+    .either > .command {
+      grid-area: auto;
+    }
+    .ground {
+      --quiet: inherit;
+      background: none;
+      color: inherit;
+    }
+    .sheet img,
+    .open button,
+    .group > h2 a {
+      display: none;
+    }
+    .sheet nav,
+    .group figure {
+      display: block;
+    }
+    .sheet nav a {
+      display: block;
+    }
+    .group figcaption {
+      position: static;
+      margin-bottom: 1rem;
+    }
+    .picture {
+      width: 100%;
+    }
+    .group > h2 {
+      break-after: avoid;
+    }
+    .group figure {
+      break-inside: avoid;
+    }
+    .group img {
+      max-height: 19cm;
+      object-fit: contain;
+      object-position: left top;
+    }
+  }
+}

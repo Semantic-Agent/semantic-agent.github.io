@@ -1,0 +1,22 @@
+{
+    "title": "Semantic-Agent",
+    "description": "A knowledge agent for ontology engineering: language models that work on OWL, RDFS and SKOS ontologies.",
+    "author": "Puyu Wang and other contributors",
+    "link": "https://semantic-agent.github.io",
+    "image": "",
+    "phrases": [],
+    "docs": [
+        {"name": "Get started", "href": "/Semantic-Agent/"},
+        {"name": "Manual", "href": "/Semantic-Agent/MANUAL/"},
+        {"name": "GitHub", "href": "https://github.com/Semantic-Agent/Semantic-Agent"}
+    ],
+    "paper": [
+        {"name": "Supplementary figures", "href": "/figures/"},
+        {"name": "Evaluation datasets", "href": "https://github.com/Semantic-Agent/semantic-agent-eval"},
+        {"name": "Raw evaluation results", "href": "https://github.com/Semantic-Agent/semantic-agent-benchmark-result"}
+    ],
+    "more": [
+        {"name": "PyPI", "href": "https://pypi.org/project/semantic-agent/"},
+        {"name": "Issues", "href": "https://github.com/Semantic-Agent/Semantic-Agent/issues"}
+    ]
+}

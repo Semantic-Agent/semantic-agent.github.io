@@ -1,0 +1,9 @@
+# Built or installed, never committed
+docs/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Figures that are not published yet. To publish them, remove this line.
+/additional/
