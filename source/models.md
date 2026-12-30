@@ -1,14 +1,14 @@
 ---
-Menu: Models
-Link: Choose a model, or none
-Teaser: Claude, a model at OpenAI, or one on your own server. Much of the work needs no model at all.
-Title: Much of the work needs no model
-Summary: Where a model is needed, you choose it. It can be Claude, a model at OpenAI, or one on a server of your own.
+Menu: Setup
+Link: Choose your LLM
+Teaser: Claude, a model at OpenAI, or one on your own server. It looks things up in your ontologies, answers questions and proposes changes.
+Title: Choose your LLM
+Summary: It looks things up in your ontologies, answers questions and proposes changes. It can be Claude, a model at OpenAI, or one on a server of your own.
 ---
 
 <section class="split" markdown="1">
 
-## Choose a model
+## Set it up
 
 <div markdown="1">
 <div class="two" markdown="1">
@@ -17,7 +17,7 @@ Summary: Where a model is needed, you choose it. It can be Claude, a model at Op
 ### Claude
 
 ```
-export ANTHROPIC_API_KEY=...
+$ export ANTHROPIC_API_KEY=...
 ```
 
 Used unless you say otherwise. You need a key for Anthropic's API.
@@ -28,7 +28,7 @@ Used unless you say otherwise. You need a key for Anthropic's API.
 ### OpenAI
 
 ```
-export OPENAI_API_KEY=...
+$ export OPENAI_API_KEY=...
 ```
 
 You need a key for OpenAI's API. Then add `--model openai` to a command.
@@ -59,7 +59,7 @@ that the terms of your plan allow it.
 
 <section class="split" markdown="1">
 
-## What a model is sent
+## What the LLM is sent
 
 <div class="two" markdown="1">
 

@@ -13,7 +13,7 @@ Summary: It works by itself until the task is done, or gives up and says why. It
 <div markdown="1">
 
 ```
-semantic-agent agent run explorer "What can be written by an author?"
+$ semantic-agent agent run explorer "What can be written by an author?"
 ```
 
 | Agent | A task for it | Its result is accepted only if |
@@ -38,8 +38,8 @@ If the check fails, the agent is told why and goes on working.
 <div markdown="1">
 
 ```
-semantic-agent run list
-semantic-agent run show r-3f9a1c0b72
+$ semantic-agent run list
+$ semantic-agent run show r-3f9a1c0b72
 ```
 
 You can read later what the model was told, each tool it called and what came back, with tokens and

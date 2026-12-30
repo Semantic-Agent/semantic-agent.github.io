@@ -7,7 +7,7 @@
   {{ it.svg }}
   <div class="ends">
     {% for leaf in it.leaves %}
-    <div class="end" style="--size: {{ leaf.rows }}">{{ caller(leaf) }}</div>
+    <div class="end" style="--size: {{ leaf.rows }}; --n: {{ loop.index0 }}">{{ caller(leaf) }}</div>
     {% endfor %}
   </div>
 </div>

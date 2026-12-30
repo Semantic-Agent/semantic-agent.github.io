@@ -28,6 +28,8 @@
 {{ jsonld }}
 </script>{% endif %}
 <script src="/site.js" defer></script>
+{# A browser that knows this fetches a page of the site as soon as one points at its link. Others ignore it. #}
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 {% block scripts %}{% endblock %}
 </head>
 <body>

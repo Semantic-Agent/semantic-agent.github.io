@@ -41,10 +41,10 @@ config = SiteConfig(
 
 
 def dress_code(html: str) -> str:
-    """Makes code easier to read: what one types ("$ ...") is bold, and no option or id is broken at a hyphen."""
+    """Makes code easier to read: what one types ("$ ...") stands out, and no option or id is broken at a hyphen."""
 
     def dress(found: re.Match) -> str:
-        code = re.sub(r"(?m)^\$ (.*)$", r"<b>$ \1</b>", found[1])
+        code = re.sub(r"(?m)^\$ (.*)$", r"<i>$</i> <b>\1</b>", found[1])
         return "<code>" + re.sub(r"(?<![^\s>])[\w-]*-(?:&gt;|[\w-]+)", r'<span class="nb">\g<0></span>', code) + "</code>"
 
     return re.sub(r"(?s)<code>(.*?)</code>", dress, html)

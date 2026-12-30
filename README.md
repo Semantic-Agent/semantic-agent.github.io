@@ -23,7 +23,7 @@ Then open <http://localhost:8000>. Links to the documentation work only on the p
 
 | To change | Edit |
 |---|---|
-| the texts of the pages Changes, Matching, Agents and Models | `source/changes.md`, `source/matching.md`, `source/agents.md`, `source/models.md` |
+| the texts of the pages Changes, Matching, Agents and Setup | `source/changes.md`, `source/matching.md`, `source/agents.md`, `source/models.md` |
 | the opening of the home page, with the headline, the chat and the timeline below it, and the install commands | `src/index.html` |
 | the last part of the home page, about the paper | `source/index.md` |
 | the supplementary figures: captions, order, sections | `source/figures.yaml` |
@@ -46,7 +46,8 @@ open the page. To add a page, write `source/NAME.md` and `src/NAME.html` and put
 The design has one idea: an ontology is a tree, and each class in it is a strand that runs back to
 the root. Each colour has one meaning. Blue is what an ontology states, apricot is what is only
 proposed, and light blue is what one types and what the tool printed. Please use apricot for nothing
-else. Only the terminal on the home page and the block with the install commands have colours of their own, those of a window on a Mac. The colours are two short lists at the top of `src/styles.css`, and the logo in
+else. The terminal on the home page, the install commands and all other code are in a darker blue. The
+terminal is a flat window, made to look like that of no system in particular. The colours are two short lists at the top of `src/styles.css`, and the logo in
 `source/static/favicon.svg`.
 
 What the pages show is real. The chat on the home page took place, with the model Claude Sonnet 5.6 on

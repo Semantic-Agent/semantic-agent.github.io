@@ -109,7 +109,9 @@ def fan(text: str, bends: list, proposed: tuple = (), **how) -> dict:
     in all) and "leaves", each with its "name", "rows" and the "path" above it.
     """
     leaves, rows = bundle(text, bends, **how)
-    drawn = "".join(f'<path{' class="it"' if leaf["name"] in proposed else ""} d="{leaf["d"]}"/>' for leaf in leaves)
+    # "--n" is for the animation: one strand grows after the other.
+    drawn = "".join(f'<path{' class="it"' if leaf["name"] in proposed else ""} style="--n: {number}" d="{leaf["d"]}"/>'
+                    for number, leaf in enumerate(leaves))
     svg = f'<svg viewBox="0 0 1000 {rows * UNIT:g}" preserveAspectRatio="none" aria-hidden="true">{drawn}</svg>'
     return {"svg": svg, "rows": rows, "leaves": leaves}
 

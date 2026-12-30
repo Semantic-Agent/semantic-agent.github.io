@@ -30,17 +30,18 @@
     {% set looked = "E12_Production E96_Purchase E8_Acquisition E9_Move E22_Human-Made_Object E52_Time-Span E21_Person E53_Place E35_Title E41_Appellation E55_Type E74_Group P108_has_produced P14_carried_out_by P7_took_place_at P4_has_time-span P82a_begin_of_the_begin P82b_end_of_the_end P24_transferred_title_of P22_transferred_title_to P25_moved P26_moved_to P102_has_title P1_is_identified_by P2_has_type P190_has_symbolic_content P3_has_note".split() %}
     {% set briefly = ("E53_Place", "E35_Title", "E41_Appellation", "E55_Type", "E74_Group", "P3_has_note") %}
     <div class="terminal" role="group" aria-label="A chat in the terminal">
-      <p class="titlebar" aria-hidden="true"><span><i></i><i></i><i></i></span> semantic-agent chat</p>
+      <p class="titlebar" aria-hidden="true">semantic-agent chat
+        <svg viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h9M53.5 1.5l9 9M62.5 1.5l-9 9"/><rect x="27.5" y="1.5" width="9" height="9" rx="1"/></svg></p>
       <div class="screen">
         <p><span class="prompt">$</span> <kbd>semantic-agent chat</kbd></p>
         <p class="after"><span class="prompt">you&gt;</span> <kbd>Describe the life of the Mona Lisa in CIDOC CRM. Leonardo da Vinci painted it in Florence between 1503 and 1519, King Francis I of France bought it around 1518, and in 1797 it was moved to the Louvre. Look up every class and property you use, save the data as mona-lisa.ttl.</kbd></p>
         <div class="calls after" tabindex="0" role="group" aria-label="The {{ looked | length + 2 }} calls">
           <ul>
-            <li style="--at: 0.7s">  · search_entities ontology='crm' text='production carried out by took place at time-span' limit=30  ok</li>
+            <li style="--at: 0.2s">  · search_entities ontology='crm' text='production carried out by took place at time-span' limit=30  ok</li>
             {% for name in looked %}
-            <li style="--at: {{ "%.2f" | format(1.1 + 0.08 * loop.index0) }}s">  · describe_entity ontology='crm' entity='{{ name }}'{{ " size='paragraph'" if name in briefly }}  ok</li>
+            <li style="--at: {{ "%.2f" | format(0.35 + 0.035 * loop.index0) }}s">  · describe_entity ontology='crm' entity='{{ name }}'{{ " size='paragraph'" if name in briefly }}  ok</li>
             {% endfor %}
-            <li style="--at: 3.8s">  · <b>write_file</b> file='mona-lisa.ttl' content='@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/…  ok</li>
+            <li style="--at: 1.4s">  · <b>write_file</b> file='mona-lisa.ttl' content='@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/…  ok</li>
             <li class="working" aria-hidden="true">working… (Ctrl-C stops)</li>
           </ul>
         </div>

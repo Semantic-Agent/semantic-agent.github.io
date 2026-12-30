@@ -1,22 +1,52 @@
-// The things that react: the buttons that copy an install command, the proposal
+// The things that react: the buttons that copy a command, the trees, which grow
+// when one gets to them, the proposal
 // that a visitor accepts or rejects, and the figures, which open in the whole
 // window. The matching runs that play are in runs.js.
 // Their buttons are hidden in the HTML and shown here, so a page without
 // JavaScript has no button that does nothing.
 
-for (const button of document.querySelectorAll("[data-copy]")) {
-  if (!navigator.clipboard) continue;
+/** Lets a button copy a text, and say so. */
+function copies(button, text) {
+  if (!navigator.clipboard) return;
   button.hidden = false;
   button.addEventListener("click", async () => {
     let said = "Copied";
     try {
-      await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+      await navigator.clipboard.writeText(text);
     } catch {
       said = "Not copied";
     }
     button.firstChild.data = said; // what follows names the command, for those who only hear it
     setTimeout(() => { button.firstChild.data = "Copy"; }, 1600);
   });
+}
+for (const button of document.querySelectorAll("[data-copy]")) copies(button, document.getElementById(button.dataset.copy).textContent);
+
+// The code on the other pages gets the same button, if it is only commands, or a file. Where the
+// answers of the tool stand between the commands, it shows what happened and is not there to be copied.
+for (const block of document.querySelectorAll(".topic .highlight")) {
+  const text = block.querySelector("code").textContent.trimEnd();
+  const typed = [...block.querySelectorAll("i + b")].map((line) => line.textContent);
+  if (typed.length && typed.length < text.split("\n").length) continue;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.hidden = true;
+  button.innerHTML = 'Copy<span class="aside"> this code</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8.7" height="8.7" rx="2"/><path d="M10.6 5.3V3.8a2 2 0 0 0-2-2H3.8a2 2 0 0 0-2 2v4.8a2 2 0 0 0 2 2h1.5"/></svg>';
+  block.append(button);
+  copies(button, typed.join("\n") || text);
+}
+
+// A tree further down the page waits until one gets there. Without JavaScript it grows at once.
+const arrives = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting) continue;
+    target.classList.remove("waiting");
+    arrives.unobserve(target);
+  }
+}, { threshold: 0.3 });
+for (const tree of document.querySelectorAll(".fan")) {
+  tree.classList.add("waiting");
+  arrives.observe(tree);
 }
 
 const proposal = document.getElementById("proposal");
