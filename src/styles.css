@@ -1895,6 +1895,10 @@
       padding-inline: 0.5rem;
     }
   }
+  .install .windows {
+    margin-top: 1.25rem;
+    color: var(--quiet);
+  }
   .install .go {
     display: flex;
     flex-wrap: wrap;
