@@ -1,0 +1,120 @@
+{# /results/: the text is source/results.md, and the numbers are source/results.json,
+   which read_results.py makes. Where the text has <div data-chart="NAME"></div>,
+   the chart of that name is put in. The diagrams are plots.html. #}
+{% extends "topic.html" %}
+{% from "parts.html" import fan %}
+{% import "plots.html" as plots with context %}
+{% set name = "results" %}
+
+{% block scripts %}<script src="/results.js" defer></script>{% endblock %}
+
+{% macro two(score) %}{{ "%.2f" | format(score) }}{% endmacro %}
+{% macro three(score) %}{{ "%.3f" | format(score) }}{% endmacro %}
+
+{# The models by the test cases. The darker a cell, the higher its F1. "data-say" is what results.js
+   shows below the table for the cell one points at. #}
+{% macro grid(it, setting, words) %}
+<table class="scores {{ setting }}" role="grid" aria-label="F1 of the models on the test cases, {{ words }}">
+  <thead>
+    <tr><td colspan="2"></td>{% for group, many in it.groups.items() %}<th colspan="{{ many }}" scope="colgroup">{{ group }}</th>{% endfor %}</tr>
+    <tr>
+      <th scope="col">Model</th>
+      <th scope="col" class="mean">Mean</th>
+      {% for case in it.cases %}<th scope="col">{{ case.left }} <span>{{ case.right }}</span></th>{% endfor %}
+    </tr>
+  </thead>
+  <tbody>
+    {% for model in it.models %}
+    {% set scores = model[setting] %}
+    <tr>
+      <th scope="row">{{ model.name }}{% if model.name == "Inkling-2-mini" %}*{% endif %}{% if model.open %} <small>open weights</small>{% endif %}</th>
+      <td class="mean" style="--f: {{ scores.mean[2] }}" data-say="{{ model.name }}, mean of the eight test cases: precision {{ two(scores.mean[0]) }}, recall {{ two(scores.mean[1]) }}, F1 {{ two(scores.mean[2]) }}."><b>{{ two(scores.mean[2]) }}</b></td>
+      {% for precision, recall, f1, low, high in scores.cases %}
+      {% set case = it.cases[loop.index0] %}
+      <td style="--f: {{ f1 }}" data-say="{{ model.name }}, {{ case.left }} with {{ case.right }}, {{ case.pairs }} pairs: precision {{ two(precision) }}, recall {{ two(recall) }}, F1 {{ two(f1) }}. {% if two(low) == two(high) %}All three runs had the same F1.{% else %}The three runs had from {{ two(low) }} to {{ two(high) }}.{% endif %}">{{ two(f1) }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro humanities(it) %}
+<div class="matrix">
+  <div class="choice" role="radiogroup" aria-label="Second opinions">
+    <label><input type="radio" name="opinions" value="off" checked>Without second opinions</label>
+    <label><input type="radio" name="opinions" value="on">With second opinions</label>
+  </div>
+  <div class="wide">
+    {{ grid(it, "off", "without second opinions") }}
+    {{ grid(it, "on", "with second opinions") }}
+  </div>
+  <p class="readout" aria-live="polite" hidden>Point at a number to see precision, recall and how much the three runs differ.</p>
+  <p class="key"><span><i class="ramp"></i> F1 from 0.2 to 1</span> <span><i class="tick"></i> 0.61, the best participant of OAEI 2026</span></p>
+</div>
+{% endmacro %}
+
+{# A column for each model. The bars have one scale, so that their lengths can be compared: "most" is
+   the longest of them, the pairs of the reference and the wrong ones after them. #}
+{% macro anatomy(rows) %}
+{% set most = rows[0].right + rows[0].missed + rows | map(attribute="wrong") | max %}
+<ul class="trio">
+  {% for row in rows %}
+  <li>
+    <h3>{{ row.name }}</h3>
+    <p class="score"><b>{{ three(row.f1) }}</b> F1</p>
+    <div class="share" style="--most: {{ most }}" aria-hidden="true">
+      {% for kind in ("right", "missed", "wrong") %}<i class="{{ kind }}" style="--n: {{ row[kind] }}"></i>{% endfor %}
+    </div>
+    <p class="pairs">{% for kind in ("right", "missed", "wrong") %}<span><i class="{{ kind }}"></i> <b>{{ "{:,}".format(row[kind]) }}</b> {{ kind }}</span> {% endfor %}</p>
+    <dl>
+      {% for word, score in (("Precision", row.precision), ("Recall", row.recall), ("Recall+", row.recall_plus)) %}
+      <div><dt>{{ word }}</dt><dd>{{ three(score) }}</dd></div>
+      {% endfor %}
+    </dl>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro tasks(groups) %}
+<p class="key"><span><i class="dot"></i> met the criterion of its task</span> <span><i class="dot no"></i> did not</span></p>
+{% for group in groups %}
+<h3>{{ group.name }}</h3>
+<ul class="tasks">
+  {% for task in group.tasks %}
+  {% set done = task.runs | selectattr("done") | list | length %}
+  <li>
+    <b>{{ task.name }}</b>
+    <span class="asks">{{ task.asks }}</span>
+    <span class="runs" aria-hidden="true">{% for run in task.runs %}<i class="dot{% if not run.done %} no{% endif %}" title="{{ run.kind }}"></i>{% endfor %}</span>
+    <span>{{ done }} of {{ task.runs | length }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endmacro %}
+
+{% block picture %}
+{% set best = results.humanities.models[0] %}
+{% set runs = results.tasks | map(attribute="tasks") | sum(start=[]) | map(attribute="runs") | sum(start=[]) %}
+{% set ends = {
+  "humanities": (two(best.off.mean[2]), "Matching small vocabularies", "The best mean F1 on eight test cases, by " ~ best.name),
+  "anatomy": (three(results.anatomy[0].f1), "Matching large ontologies", "The best F1 on mouse and human anatomy, by " ~ results.anatomy[0].name),
+  "tasks": ((runs | selectattr("done") | list | length) ~ " of " ~ (runs | length), "28 tasks with known answers", "The runs that met the criterion of their task"),
+} %}
+{% call(leaf) fan(fans.results, "wide") %}
+<h2>{{ ends[leaf.name][0] }}</h2>
+<p><a href="#{{ leaf.name }}">{{ ends[leaf.name][1] }}</a> <span>{{ ends[leaf.name][2] }}</span></p>
+{% endcall %}
+{% endblock %}
+
+{% block text %}
+{{ topics.results.content
+  | replace('<div data-chart="humanities"></div>', humanities(results.humanities))
+  | replace('<div data-chart="anatomy"></div>', anatomy(results.anatomy))
+  | replace('<div data-chart="tasks"></div>', tasks(results.tasks))
+  | replace('<div data-chart="plots"></div>', '<div class="plots">' ~ plots.balance(results.humanities) ~ plots.effort(results.humanities)
+      ~ plots.opinions(results.humanities) ~ plots.cases(results.humanities) ~ '</div>')
+  | replace('<div data-chart="seconds"></div>', plots.seconds(results.tasks)) }}
+{% endblock %}

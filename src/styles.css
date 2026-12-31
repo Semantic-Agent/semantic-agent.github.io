@@ -184,7 +184,7 @@
     }
     #menu div {
       display: flex;
-      gap: 1.5rem;
+      gap: clamp(1rem, 4.5vw - 2.2rem, 1.5rem);
     }
     #menu div + div {
       margin-left: 1.5rem;
@@ -401,6 +401,9 @@
   @media (width >= 48rem) {
     .two {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .two.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
   .topic .two > p {
@@ -1096,7 +1099,7 @@
   .agents .fan h2 {
     line-height: calc(3.2 * var(--row));
   }
-  .hero:is(.agents, .models) .fan > svg {
+  .hero:is(.agents, .models, .results) .fan > svg {
     stroke-width: 2.2;
   }
   .agents .fan .it {
@@ -1105,6 +1108,19 @@
   .agents .fan p {
     margin-top: -0.4rem;
     line-height: 1.4;
+  }
+  .results .fan {
+    --row: 1.3rem;
+  }
+  .results .fan h2 {
+    font-size: 3rem;
+    line-height: calc(3.8 * var(--row));
+  }
+  .results .fan p {
+    line-height: 1.4;
+  }
+  .results .fan span {
+    display: block;
   }
   .models .fan {
     --row: 1.25rem;
@@ -1124,16 +1140,16 @@
     margin-right: 0.6rem;
     color: var(--strand);
   }
-  .hero:is(.agents, .models) {
+  .hero:is(.agents, .models, .results) {
     padding-bottom: 2.5rem;
   }
   @media (width >= 72rem) {
-    .hero:is(.agents, .models) .fan {
+    .hero:is(.agents, .models, .results) .fan {
       margin-top: clamp(1rem, 2.5vw, 2rem);
     }
   }
   @media (width < 72rem) {
-    .hero:is(.agents, .models) .ends {
+    .hero:is(.agents, .models, .results) .ends {
       margin-left: var(--gutter);
     }
     .fan.wide {
@@ -2018,28 +2034,785 @@
     overflow-wrap: anywhere;
   }
   @media (width < 44rem) {
-    .topic thead {
+    .topic table:not(.scores) thead {
       position: absolute;
       width: 1px;
       height: 1px;
       overflow: hidden;
       clip-path: inset(50%);
     }
-    .topic :is(table, tbody, tr, td) {
+    .topic table:not(.scores),
+    .topic table:not(.scores) :is(tbody, tr, td) {
       display: block;
     }
-    .topic tr {
+    .topic table:not(.scores) tr {
       padding-block: 0.8rem;
       border-top: 1.5px solid var(--printed);
     }
-    .topic td {
+    .topic table:not(.scores) td {
       padding: 0.1rem 0;
       border: 0;
     }
-    /* Only the table of the agents has a third column. */
-    .topic td:nth-child(3)::before {
+    /* Of these only the table of the agents has a third column. */
+    .topic table:not(.scores) td:nth-child(3)::before {
       content: "Accepted only if ";
       color: var(--quiet);
+    }
+  }
+
+  /* ---- The page Results ---- */
+
+  .over > h2 {
+    margin-bottom: 1.75rem;
+  }
+  .over > .two {
+    margin-top: 2.5rem;
+  }
+  /* The models by the test cases, in one blue: the darker, the higher the F1. It stays light
+   * enough in light mode, and dark enough in dark mode, for the number on it. */
+  .matrix {
+    --shade: 62%;
+  }
+  @media (prefers-color-scheme: dark) {
+    .matrix {
+      --shade: 55%;
+    }
+  }
+  .choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .choice label {
+    position: relative;
+    border-bottom: 2px solid transparent;
+    padding-block: 0.3rem;
+    color: var(--quiet);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .choice label:hover {
+    color: var(--ink);
+  }
+  .choice label:has(:checked) {
+    border-color: currentColor;
+    color: var(--ink);
+  }
+  .choice label:has(:focus-visible) {
+    outline: 3px solid var(--line);
+    outline-offset: 3px;
+  }
+  .choice input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .matrix:has([value="off"]:checked) .on,
+  .matrix:has([value="on"]:checked) .off {
+    display: none;
+  }
+  .matrix .wide {
+    overflow-x: auto;
+    /* The outline of a cell at the edge is not cut off. */
+    margin: -3px;
+    padding: 3px;
+  }
+  .matrix .scores {
+    table-layout: fixed;
+    min-width: 62rem;
+    border-collapse: separate;
+    border-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .topic .scores th {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .topic .scores tbody th {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .matrix .scores :is(th, td) {
+    border: 0;
+    padding: 0.5rem;
+    text-align: center;
+  }
+  .matrix .scores th {
+    vertical-align: bottom;
+  }
+  .matrix .scores :is(tbody th, tr > th[scope="col"]:first-child) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 13rem;
+    padding-left: 0;
+    background: var(--paper);
+    text-align: left;
+  }
+  .matrix .scores tbody th {
+    vertical-align: middle;
+  }
+  .matrix .scores thead td {
+    width: 21rem;
+  }
+  .matrix .scores [scope="colgroup"] {
+    border-bottom: 1.5px solid var(--printed);
+    padding-block: 0 0.3rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .scores small {
+    display: block;
+    color: var(--quiet);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  .scores thead span {
+    display: block;
+  }
+  .matrix .scores td[data-say] {
+    background: color-mix(in oklab, var(--line) calc((var(--f) - 0.2) / 0.8 * var(--shade)), var(--paper));
+    color: var(--ink);
+    font-weight: 400;
+    line-height: 1.5;
+    vertical-align: middle;
+    cursor: default;
+  }
+  .matrix .scores td.said {
+    outline: 2px solid var(--ink);
+    outline-offset: -1px;
+  }
+  /* The mean is a bar from 0 to 1, with a tick where the best participant of the OAEI is. */
+  .matrix .scores td.mean {
+    position: relative;
+    background: none;
+    padding-inline: 0 0.75rem;
+    text-align: left;
+  }
+  .matrix .scores th.mean {
+    padding-left: 0;
+    text-align: left;
+  }
+  .mean b {
+    display: block;
+    line-height: 1.3;
+  }
+  td.mean::before,
+  td.mean::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.45rem;
+    height: 0.4rem;
+  }
+  td.mean::before {
+    width: calc(var(--f) * (100% - 0.75rem));
+    border-radius: 0 3px 3px 0;
+    background: var(--line);
+  }
+  td.mean::after {
+    left: calc(0.61 * (100% - 0.75rem));
+    bottom: 0.25rem;
+    height: 0.8rem;
+    border-left: 2px solid var(--ink);
+    outline: 1px solid var(--paper);
+  }
+  .matrix .scores td.mean {
+    padding-bottom: 1.05rem;
+  }
+  .topic .readout {
+    max-width: none;
+    min-height: 3em;
+    margin-top: 0.9rem;
+    line-height: 1.5;
+  }
+  .topic .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    max-width: none;
+    color: var(--quiet);
+    font-size: 0.9375rem;
+  }
+  .topic .readout + .key {
+    margin-top: 0.25rem;
+  }
+  .key i {
+    display: inline-block;
+    margin-right: 0.35rem;
+  }
+  .key .ramp {
+    width: 6rem;
+    height: 0.75rem;
+    vertical-align: -0.05em;
+    background: linear-gradient(to right in oklab, var(--paper), color-mix(in oklab, var(--line) var(--shade), var(--paper)));
+    box-shadow: inset 0 0 0 1px var(--printed);
+  }
+  .key .tick {
+    height: 0.8rem;
+    border-left: 2px solid var(--ink);
+    vertical-align: -0.1em;
+  }
+
+  /* The diagrams. "--x" and "--y" are places from 0 to 1. */
+  .plots {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+    margin-top: 2.25rem;
+  }
+  .over > p {
+    margin-top: 3.5rem;
+  }
+  @media (width >= 64rem) {
+    .plots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4rem clamp(2.5rem, 5vw, 4.5rem);
+    }
+    /* In a row, the two diagrams begin at the same height. */
+    .plots .plot {
+      display: grid;
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+      gap: 0;
+    }
+  }
+  .topic .plot h3 {
+    margin-bottom: 0.35rem;
+  }
+  .topic .plot > p {
+    margin-top: 0;
+    line-height: 1.5;
+  }
+  .topic .plot .readout {
+    min-height: 3em;
+    margin-top: 0.75rem;
+    color: var(--quiet);
+  }
+  .plot small {
+    font-size: inherit;
+  }
+  .spot {
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .field .spot,
+  .track .spot {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+    width: 0.8rem;
+    height: 0.8rem;
+    translate: -50% 50%;
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+  .field .spot {
+    bottom: calc(var(--y) * 100%);
+  }
+  .track .spot {
+    bottom: 50%;
+  }
+  /* It is easier to point at than it is large. */
+  .plot .spot.aim::after {
+    content: "";
+    position: absolute;
+    inset: -0.4rem;
+    border-radius: 50%;
+  }
+  .field {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 5 / 3;
+    margin: 2.75rem 0.5rem 3.25rem 2.25rem;
+  }
+  .field > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--quiet);
+    stroke-dasharray: 2 5;
+  }
+  .field path {
+    vector-effect: non-scaling-stroke;
+  }
+  .plot .line {
+    position: absolute;
+    background: var(--printed);
+    color: var(--quiet);
+    font: 400 0.875rem/1 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+  }
+  .plot .line.x {
+    left: calc(var(--x) * 100%);
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+  }
+  .plot .line.y {
+    bottom: calc(var(--y) * 100%);
+    left: 0;
+    right: 0;
+    height: 1.5px;
+  }
+  .line span {
+    position: absolute;
+  }
+  .line.x span {
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    translate: -50%;
+  }
+  .line.y span {
+    right: calc(100% + 0.5rem);
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .plot .axis,
+  .field .curve {
+    position: absolute;
+    color: var(--quiet);
+    font-size: 0.875rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .axis.x {
+    right: 0;
+    top: calc(100% + 2rem);
+  }
+  .axis.y {
+    left: -2.25rem;
+    bottom: calc(100% + 0.9rem);
+  }
+  .field .curve {
+    left: calc(var(--x) * 100%);
+    bottom: calc(var(--y) * 100%);
+    padding: 0.15rem 0.3rem;
+    background: var(--paper);
+    translate: -50% 50%;
+  }
+  .field .model-name {
+    position: absolute;
+    left: calc(var(--x) * 100%);
+    bottom: calc(var(--y) * 100%);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    translate: -50%;
+    pointer-events: none;
+  }
+  /* Where the diagram is narrow, a name is without its less important parts. */
+  @container (width < 36rem) {
+    .field small {
+      display: none;
+    }
+  }
+  /* Two beside each other in a window that is not wide are higher, so that the names have room. */
+  @media (64rem <= width < 82rem) {
+    .field {
+      aspect-ratio: 5 / 4;
+    }
+  }
+  .field .above {
+    margin-bottom: 0.6rem;
+  }
+  .field .below {
+    margin-bottom: -1.75rem;
+  }
+  .field .right {
+    margin: 0 0 -0.55rem 0.8rem;
+    translate: 0;
+  }
+  .field .start {
+    margin-left: -0.4rem;
+    translate: 0;
+  }
+  .field .end {
+    margin-left: 0.4rem;
+    translate: -100%;
+  }
+  .rows {
+    margin-top: 1rem;
+  }
+  .cases .rows {
+    margin-right: 0.6rem; /* for the last number of the scale */
+  }
+  .rows li {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    line-height: 1.25;
+  }
+  .opinions .rows li {
+    grid-template-columns: 9.5rem minmax(0, 1fr) 4rem;
+  }
+  .rows .who {
+    font-size: 1rem;
+  }
+  .rows small {
+    display: block;
+    color: var(--quiet);
+  }
+  .rows .change {
+    font-size: 1rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .track {
+    position: relative;
+    height: 2.4rem;
+    border-right: 1.5px solid transparent;
+    background: repeating-linear-gradient(to right, var(--printed) 0 1.5px, transparent 1.5px calc(100% / var(--parts)));
+  }
+  .cases .track {
+    height: 3rem;
+    border-color: var(--printed);
+  }
+  .rows .scale {
+    color: var(--quiet);
+    font-size: 0.875rem;
+  }
+  .rows .scale .track {
+    height: 1.6rem;
+    border: 0;
+    background: none;
+  }
+  .scale .line.x {
+    bottom: auto;
+    height: 0;
+  }
+  .topic .plot .key {
+    margin-top: 0.75rem;
+  }
+  .plot .key .spot {
+    width: 0.7rem;
+    height: 0.7rem;
+    vertical-align: -0.05em;
+  }
+  .plot .spot.without {
+    box-sizing: border-box;
+    border: 2px solid var(--line);
+    background: var(--paper);
+  }
+  .plot .key .spot.without {
+    width: 1rem;
+    height: 1rem;
+    vertical-align: -0.2em;
+  }
+  /* The ring is larger, so that one sees both where nothing changes. */
+  .track .spot.without {
+    left: calc(var(--from) * 100%);
+    width: 1.15rem;
+    height: 1.15rem;
+    box-shadow: none;
+  }
+  .track .without + .spot {
+    left: calc(var(--to) * 100%);
+    width: 0.65rem;
+    height: 0.65rem;
+    box-shadow: none;
+  }
+  .track .join {
+    position: absolute;
+    top: calc(50% - 1.5px);
+    left: calc(min(var(--from), var(--to)) * 100%);
+    width: calc(max(var(--from) - var(--to), var(--to) - var(--from)) * 100%);
+    height: 3px;
+    background: var(--line);
+  }
+  .track .mean {
+    position: absolute;
+    top: calc(50% - 0.9rem);
+    left: calc(var(--x) * 100%);
+    width: 2px;
+    height: 1.8rem;
+    background: var(--ink);
+    translate: -50%;
+  }
+  .cases .spot {
+    background: color-mix(in oklab, var(--line) 75%, var(--paper));
+  }
+  .plot .aim {
+    cursor: default;
+  }
+  /* The model that one points at stays, and the others step back. */
+  .picking [data-model] {
+    transition: opacity 0.15s;
+  }
+  .picking [data-model]:not(.lit) {
+    opacity: 0.18;
+  }
+  .plot .spot.lit {
+    z-index: 2;
+    background: var(--ink);
+  }
+  .plot .aim:focus-visible {
+    outline: 3px solid var(--line);
+    outline-offset: 3px;
+  }
+  /* The runs by their seconds, forty columns of two. */
+  .plot.seconds {
+    max-width: 60rem;
+    margin-top: 3.5rem;
+  }
+  .stacks {
+    display: grid;
+    grid-template-columns: repeat(40, minmax(0, 1fr));
+    margin-top: 1.5rem;
+    border-bottom: 1.5px solid var(--quiet);
+    padding-bottom: 0.3rem;
+  }
+  .stacks span {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 2px;
+  }
+  .stacks .dot {
+    width: min(0.8rem, 100% - 1px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .stacks .dot.lit:not(.no) {
+    background: var(--ink);
+  }
+  .stacks .dot.lit.no {
+    outline: 2px solid var(--ink);
+  }
+  .under {
+    position: relative;
+    height: 3.4rem;
+  }
+  .under .line.x {
+    bottom: auto;
+    height: 0.4rem;
+    background: var(--quiet);
+  }
+  .plot .under .axis.x {
+    top: 2.1rem;
+  }
+  /* They come one after the other when one gets to them. */
+  .plot .spot.aim,
+  .plot .dot.aim {
+    animation: appear 0.35s calc(var(--n) * 0.05s) backwards ease-out;
+  }
+  .stacks .dot.aim {
+    animation-delay: calc(var(--n) * 0.02s);
+  }
+  .field .model-name {
+    animation: arrive 0.35s calc(var(--n) * 0.05s + 0.1s) backwards ease-out;
+  }
+  .track .join {
+    animation: stretch 0.6s calc(var(--n) * 0.06s + 0.2s) backwards ease-in-out;
+  }
+  .track .without + .spot {
+    animation: slide 0.6s calc(var(--n) * 0.06s + 0.2s) backwards ease-in-out;
+  }
+  .plot.waiting :is(.spot, .dot, .model-name, .join) {
+    animation-play-state: paused;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      scale: 0;
+    }
+  }
+  /* From the ring to the dot, whichever side it is on. */
+  @keyframes stretch {
+    from {
+      left: calc(var(--from) * 100%);
+      width: 0;
+    }
+  }
+  @keyframes slide {
+    from {
+      left: calc(var(--from) * 100%);
+    }
+  }
+  @media (width < 40rem) {
+    .field .model-name {
+      font-size: 0.8125rem;
+    }
+    .field .spot {
+      width: 0.65rem;
+      height: 0.65rem;
+    }
+    .rows li {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .opinions .rows li {
+      grid-template-columns: 6.5rem minmax(0, 1fr) 3.4rem;
+    }
+    .rows .change {
+      font-size: 0.9375rem;
+    }
+    .field {
+      aspect-ratio: 1;
+    }
+    .rows .who {
+      font-size: 0.9375rem;
+      overflow-wrap: anywhere;
+    }
+  }
+  @media (width < 24rem) {
+    .field .model-name {
+      font-size: 0.75rem;
+    }
+  }
+
+  /* The three models on the large ontologies, side by side. */
+  .trio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+  }
+  @media (width >= 60rem) {
+    .trio {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(2rem, 4vw, 3.5rem);
+    }
+  }
+  .trio > li {
+    border-top: 3px solid var(--line);
+    padding-top: 1rem;
+  }
+  .topic .trio h3 {
+    margin: 0;
+  }
+  .topic .trio p {
+    max-width: none;
+    margin: 0;
+  }
+  .trio .score {
+    color: var(--quiet);
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .trio .score b {
+    color: var(--ink);
+    font-size: 3.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variation-settings: "FLAR" 100;
+  }
+  .share {
+    display: flex;
+    gap: 2px;
+    margin-top: 0.9rem;
+  }
+  .share i {
+    flex: none;
+    width: calc(var(--n) / var(--most) * (100% - 4px));
+    height: 1.1rem;
+  }
+  .trio i.right {
+    background: var(--line);
+  }
+  .trio i.missed {
+    background: color-mix(in oklab, var(--line) 35%, var(--paper));
+  }
+  .trio i.wrong {
+    border: 2px solid var(--ink);
+  }
+  .topic .trio .pairs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.25rem;
+    margin-top: 0.6rem;
+    line-height: 1.4;
+  }
+  .pairs i {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-right: 0.15rem;
+  }
+  .pairs b,
+  .trio dd {
+    font-weight: 600;
+  }
+  .trio dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.1rem;
+    border-top: 1.5px solid var(--printed);
+    padding-top: 0.8rem;
+    line-height: 1.4;
+  }
+  .trio dt {
+    color: var(--quiet);
+    font-size: 0.9375rem;
+  }
+
+  /* The 28 tasks, with a mark for each run. */
+  .tasks li {
+    display: grid;
+    grid-template-columns: 17rem minmax(0, 1fr) 13.4rem 4.5rem;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    border-top: 1.5px solid var(--printed);
+    padding-block: 0.5rem;
+    line-height: 1.4;
+  }
+  .tasks b {
+    font-weight: 600;
+  }
+  .tasks .asks {
+    color: var(--quiet);
+  }
+  .tasks li > :last-child {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .topic .key + h3,
+  .topic .tasks + h3 {
+    margin-top: 2.5rem;
+  }
+  .runs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .dot {
+    position: relative;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  /* A cross, so that it does not take a colour to see it. */
+  .dot.no {
+    border-radius: 0;
+    background:
+      linear-gradient(45deg, transparent 41%, var(--ink) 41% 59%, transparent 59%),
+      linear-gradient(-45deg, transparent 41%, var(--ink) 41% 59%, transparent 59%);
+  }
+  @media (width < 72rem) {
+    .tasks li {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .tasks :is(b, .asks) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (width < 44rem) {
+    .matrix .scores :is(tbody th, tr > th[scope="col"]:first-child) {
+      width: 8.5rem;
+      font-size: 0.9375rem;
+      overflow-wrap: anywhere;
+    }
+    .matrix .scores thead td {
+      width: 15.5rem;
+    }
+    .matrix .scores {
+      min-width: 52rem;
     }
   }
 
@@ -2420,7 +3193,8 @@
     .life li::before,
     .it,
     .fan path,
-    .end {
+    .end,
+    .plot * {
       animation: none !important;
       transition: none !important;
     }
@@ -2429,8 +3203,13 @@
   /* On paper each caption stays with its figure, and no colour is needed. */
   @media print {
     .fan path,
-    .end {
-      animation: none;
+    .end,
+    .plot * {
+      animation: none !important;
+    }
+    .plot,
+    .trio > li {
+      break-inside: avoid;
     }
     .highlight button {
       display: none !important;
@@ -2438,6 +3217,11 @@
     .terminal,
     .code,
     .highlight,
+    .matrix,
+    .plot,
+    .trio,
+    .topic .key,
+    .tasks,
     .life,
     a.button {
       print-color-adjust: exact;

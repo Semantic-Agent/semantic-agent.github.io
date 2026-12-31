@@ -12,6 +12,7 @@
     ],
     "paper": [
         {"name": "Supplementary figures", "href": "/figures/"},
+        {"name": "Results", "href": "/results/"},
         {"name": "Evaluation datasets", "href": "https://github.com/Semantic-Agent/semantic-agent-eval"},
         {"name": "Raw evaluation results", "href": "https://github.com/Semantic-Agent/semantic-agent-benchmark-result"}
     ],

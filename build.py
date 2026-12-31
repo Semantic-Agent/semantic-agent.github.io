@@ -5,6 +5,7 @@
 Needs Tailwind CSS beside it: run "npm ci" once before the first build.
 """
 import json
+import math
 import re
 from pathlib import Path
 
@@ -16,7 +17,7 @@ import strands
 
 # The pages besides the home page, in the order of the menu. Each is a text,
 # source/NAME.md, and a template, src/NAME.html, and is served at /NAME/.
-PAGES = ("changes", "matching", "agents", "models")
+PAGES = ("changes", "matching", "agents", "models", "results")
 
 # The site has a blog as soon as there is a post in source/post/.
 HAS_POSTS = any(Path("source/post").rglob("*.md"))
@@ -50,6 +51,24 @@ def dress_code(html: str) -> str:
     return re.sub(r"(?s)<code>(.*?)</code>", dress, html)
 
 
+def at(value: float, low: float, high: float, log: bool = False) -> float:
+    """Where a value is in a diagram, from 0 at "low" to 1 at "high"."""
+    if log:
+        value, low, high = map(math.log, (value, low, high))
+    return round((value - low) / (high - low), 4)
+
+
+def same_f1(f1: float, recall: tuple, precision: tuple) -> str:
+    """The curve through all points with one F1, for a drawing of 100 by 100 that has recall to the right and precision up."""
+    points = []
+    for step in range(101):
+        up = precision[0] + (precision[1] - precision[0]) * step / 100
+        across = f1 * up / (2 * up - f1)
+        if recall[0] <= across <= recall[1]:
+            points.append(f"{100 * at(across, *recall):.2f} {100 - step}")
+    return "M" + "L".join(points)
+
+
 class ProjectSite(Site):
     """oxie's site, with more pages, the home page at "/" and no empty blog."""
 
@@ -63,6 +82,8 @@ class ProjectSite(Site):
             topics={name: self.read_page(name) for name in PAGES},
             fans=self.draw_fans(),
             runs={"places": self.read_places(), "anatomy": self.read_anatomy()},
+            # What read_results.py makes, for the page Results.
+            results=self.read_results(), at=at, same_f1=same_f1,
         )
 
     def draw_fans(self) -> dict:
@@ -78,6 +99,7 @@ class ProjectSite(Site):
                 "  model\n    chat\n    task\n    place\n    code",
                 bends=[(520, 760), (800, 940)], rows=2.8, aim=0.9, trunk=0.92, gap=6,
                 special={name: (5, 3.1) for name in ("look", "match", "chat")}),
+            "results": strands.fan("results\n  humanities\n  anatomy\n  tasks", bends=[(560, 880)], rows=7.4, aim=1.9, trunk=0.9, gap=7),
         }
 
     # The two runs that the page Matching replays. Each has its drawings, "large" and "small", and its
@@ -142,6 +164,16 @@ class ProjectSite(Site):
             "data": {**run, "things": things, "moments": moments, "order": order, "places": lie["places"],
                      "drawings": {"large": large, "small": small}},
         }
+
+    def read_results(self) -> dict:
+        """The page Results: source/results.json, and its test cases from the easiest to the hardest, "by_mean"."""
+        results = json.loads(Path("source/results.json").read_text(encoding="utf-8"))
+        matching = results["humanities"]
+        for index, case in enumerate(matching["cases"]):
+            scores = [model["off"]["cases"][index][2] for model in matching["models"]]
+            case.update(index=index, mean=sum(scores) / len(scores))
+        matching["by_mean"] = sorted(matching["cases"], key=lambda case: -case["mean"])
+        return results
 
     def read_page(self, name: str) -> dict:
         """A page of PAGES: what stands above its text, and the text itself."""

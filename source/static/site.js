@@ -36,7 +36,7 @@ for (const block of document.querySelectorAll(".topic .highlight")) {
   copies(button, typed.join("\n") || text);
 }
 
-// A tree further down the page waits until one gets there. Without JavaScript it grows at once.
+// A tree further down the page waits until one gets there, and so does a diagram. Without JavaScript it grows at once.
 const arrives = new IntersectionObserver((entries) => {
   for (const { target, isIntersecting } of entries) {
     if (!isIntersecting) continue;
@@ -44,7 +44,7 @@ const arrives = new IntersectionObserver((entries) => {
     arrives.unobserve(target);
   }
 }, { threshold: 0.3 });
-for (const tree of document.querySelectorAll(".fan")) {
+for (const tree of document.querySelectorAll(".fan, .plot")) {
   tree.classList.add("waiting");
   arrives.observe(tree);
 }

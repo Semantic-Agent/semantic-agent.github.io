@@ -1,0 +1,125 @@
+{# The diagrams of the page Results. They are HTML, not one drawing, so that their letters keep
+   their size in a narrow window. A place is a part of the width or height, from at() in build.py.
+
+   What one can point at has the class "aim" and says in "aria-label" what it is. results.js shows
+   that below the diagram, and lights up the same model, "data-model", in the other diagrams. #}
+
+{% macro two(score) %}{{ "%.2f" | format(score) }}{% endmacro %}
+
+{% macro plot(name, title, about) %}
+<div class="plot {{ name }}" role="group" aria-label="{{ title }}">
+  <h3>{{ title }}</h3>
+  <p>{{ about }}</p>
+  {{ caller() }}
+  <p class="readout" hidden>Point at a dot for its numbers.</p>
+</div>
+{% endmacro %}
+
+{# The lines of a grid and their numbers. "side" is "x" or "y". #}
+{% macro grid(side, values, low, high, form="%.1f", log=False) %}
+{% for value in values %}<i class="line {{ side }}" style="--{{ side }}: {{ at(value, low, high, log) }}" aria-hidden="true"><span>{{ form | format(value) }}</span></i>{% endfor %}
+{% endmacro %}
+
+{# Where a diagram is narrow, a name is without its less important parts, which are in brackets here. #}
+{% set short = {
+  "Claude Fable 5.2": "[Claude ]Fable 5.2", "Claude Opus 5.5": "[Claude ]Opus 5.5", "Claude Haiku 5.5": "[Claude ]Haiku 5.5",
+  "GPT-6 Luna": "[GPT-6 ]Luna", "Inkling-2-mini": "Inkling-2[-mini]", "Qwen4-35b-a3b": "Qwen4[-35b-a3b]", "Qwen3.5-27b": "Qwen3.5[-27b]",
+  "Bienenelfe-1.1": "Bienenelfe[-1.1]", "Gigachat4-37b-a4b": "Gigachat4[-37b-a4b]", "Spark-x2.6-4b": "Spark[-x2.6-4b]",
+} %}
+
+{% macro spot(model, number, x, y, says, where) %}
+<i class="spot aim" role="img" data-model="{{ number }}" style="--x: {{ x }}; --y: {{ y }}; --n: {{ number }}" aria-label="{{ says }}"></i>
+<span class="model-name {{ where }}" data-model="{{ number }}" style="--x: {{ x }}; --y: {{ y }}; --n: {{ number }}" aria-hidden="true">{{ short[model.name] | replace("[", "<small>") | replace("]", "</small>") }}</span>
+{% endmacro %}
+
+{# In a wide window precision and recall have the same scale. The curves join what has the same F1. #}
+{% macro balance(it) %}
+{% set where = {"Claude Fable 5.2": "below", "Claude Opus 5.5": "above", "Claude Haiku 5.5": "above", "Inkling-2-mini": "below", "Qwen4-35b-a3b": "below",
+  "Qwen3.5-27b": "below", "Bienenelfe-1.1": "below", "GPT-6 Luna": "above", "Gigachat4-37b-a4b": "right", "Spark-x2.6-4b": "below"} %}
+{% call plot("balance", "Models differ in how much they find", "Precision is similar for all, 0.81 to 0.90. Recall runs from 0.47 to 0.81.") %}
+<div class="field">
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{% for f1 in (0.6, 0.7, 0.8) %}<path d="{{ same_f1(f1, (0.4, 0.9), (0.7, 1)) }}"/>{% endfor %}</svg>
+  {{ grid("x", (0.4, 0.5, 0.6, 0.7, 0.8, 0.9), 0.4, 0.9) }}
+  {{ grid("y", (0.7, 0.8, 0.9, 1), 0.7, 1) }}
+  {% for f1 in (0.6, 0.7, 0.8) %}<span class="curve" style="--x: {{ at(f1 * 0.97 / (2 * 0.97 - f1), 0.4, 0.9) }}; --y: 0.9" aria-hidden="true">F1 = {{ f1 }}</span>{% endfor %}
+  {% for model in it.models %}
+  {% set precision, recall, f1 = model.off.mean %}
+  {{ spot(model, loop.index, at(recall, 0.4, 0.9), at(precision, 0.7, 1), model.name ~ ": recall " ~ two(recall) ~ ", precision " ~ two(precision) ~ ", F1 " ~ two(f1), where[model.name]) }}
+  {% endfor %}
+  <span class="axis x" aria-hidden="true">Recall</span>
+  <span class="axis y" aria-hidden="true">Precision</span>
+</div>
+{% endcall %}
+{% endmacro %}
+
+{% macro effort(it) %}
+{% set where = {"Claude Fable 5.2": "above start", "Claude Opus 5.5": "below", "Claude Haiku 5.5": "right", "Inkling-2-mini": "above end", "Qwen4-35b-a3b": "right",
+  "Qwen3.5-27b": "below", "Bienenelfe-1.1": "above", "GPT-6 Luna": "below", "Gigachat4-37b-a4b": "above", "Spark-x2.6-4b": "below"} %}
+{% call plot("effort", "More steps do not mean a better result", "Inkling-2-mini takes about ten times as many steps as the two best models.") %}
+<div class="field">
+  {{ grid("x", (4, 8, 16, 32, 64), 4, 80, "%d", True) }}
+  {{ grid("y", (0.5, 0.6, 0.7, 0.8, 0.9), 0.5, 0.9) }}
+  {% for model in it.models %}
+  {% set f1 = model.off.mean[2] %}
+  {{ spot(model, loop.index, at(model.off.steps, 4, 80, True), at(f1, 0.5, 0.9), model.name ~ ": " ~ ("%g" | format(model.off.steps)) ~ " steps, F1 " ~ two(f1), where[model.name]) }}
+  {% endfor %}
+  <span class="axis x" aria-hidden="true">Steps, median of 24 runs</span>
+  <span class="axis y" aria-hidden="true">Mean F1</span>
+</div>
+{% endcall %}
+{% endmacro %}
+
+{% macro opinions(it) %}
+{% call plot("opinions", "Second opinions rarely help", "The F1 falls for six models, rises for three and stays the same for one.") %}
+<div>
+<p class="key"><span><i class="spot without"></i> without</span> <span><i class="spot"></i> with second opinions</span></p>
+<ul class="rows" style="--parts: 3.5">
+  {% for model in it.models %}
+  {% set without, with = model.off.mean[2], model.on.mean[2] %}
+  {% set change = "%+.3f" | format(with - without) | replace("-", "−") %}
+  {% if change[1:] == "0.000" %}{% set change = "0.000" %}{% endif %}
+  <li>
+    <span class="who" data-model="{{ loop.index }}">{{ model.name }}</span>
+    <span class="track aim" role="img" data-model="{{ loop.index }}" style="--n: {{ loop.index }}; --from: {{ at(without, 0.5, 0.85) }}; --to: {{ at(with, 0.5, 0.85) }}" aria-label="{{ model.name }}: F1 {{ "%.3f" | format(without) }} without second opinions, {{ "%.3f" | format(with) }} with them"><i class="join"></i><i class="spot without"></i><i class="spot"></i></span>
+    <span class="change" data-model="{{ loop.index }}">{{ change }}</span>
+  </li>
+  {% endfor %}
+  <li class="scale" aria-hidden="true"><span>Mean F1</span><span class="track">{{ grid("x", (0.5, 0.6, 0.7, 0.8), 0.5, 0.85) }}</span></li>
+</ul>
+</div>
+{% endcall %}
+{% endmacro %}
+
+{% macro cases(it) %}
+{% call plot("cases", "Some test cases are hard for every model", "A dot is a model, and the line is their mean.") %}
+<ul class="rows" style="--parts: 4">
+  {% for case in it.by_mean %}
+  <li>
+    <span class="who">{{ case.left }} <small>{{ case.right }}</small></span>
+    <span class="track">
+      <i class="mean" style="--x: {{ at(case.mean, 0.2, 1) }}" title="mean {{ two(case.mean) }}"></i>
+      {% for model in it.models %}
+      {% set f1 = model.off.cases[case.index][2] %}
+      <i class="spot aim" role="img" data-model="{{ loop.index }}" style="--x: {{ at(f1, 0.2, 1) }}; --n: {{ loop.index }}" aria-label="{{ model.name }}, {{ case.left }} with {{ case.right }}: F1 {{ two(f1) }}"></i>
+      {% endfor %}
+    </span>
+  </li>
+  {% endfor %}
+  <li class="scale" aria-hidden="true"><span>F1</span><span class="track">{{ grid("x", (0.2, 0.4, 0.6, 0.8, 1), 0.2, 1) }}</span></li>
+</ul>
+{% endcall %}
+{% endmacro %}
+
+{# The runs with a model, one upon the other where they took about as long: a column has two seconds. #}
+{% macro seconds(groups) %}
+{% set runs = [] %}
+{% for group in groups %}{% for task in group.tasks %}{% for run in task.runs if run.seconds is defined %}{% set _ = runs.append({"task": task.name, "run": run}) %}{% endfor %}{% endfor %}{% endfor %}
+{% call plot("seconds", "Most runs take less than ten seconds", (runs | selectattr("run.seconds", "lt", 10) | list | length) ~ " of the " ~ (runs | length) ~ " runs with Claude Haiku 5.5. A cross is a run that did not meet its criterion.") %}
+<div class="stacks">
+  {% for column in range(40) %}
+  <span>{% for one in runs | sort(attribute="run.seconds") if one.run.seconds // 2 == column %}<i class="dot aim{% if not one.run.done %} no{% endif %}" role="img" style="--n: {{ column }}" aria-label="{{ one.task }}, {{ one.run.kind }}: {{ "%.1f" | format(one.run.seconds) }} seconds, {{ one.run.steps }} step{{ "" if one.run.steps == 1 else "s" }}{% if not one.run.done %}, did not meet the criterion{% endif %}"></i>{% endfor %}</span>
+  {% endfor %}
+</div>
+<div class="under" aria-hidden="true">{{ grid("x", (0, 10, 20, 30, 40, 50, 60, 70, 80), 0, 80, "%d") }}<span class="axis x">Seconds</span></div>
+{% endcall %}
+{% endmacro %}

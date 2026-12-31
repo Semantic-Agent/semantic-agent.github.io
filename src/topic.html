@@ -21,7 +21,7 @@
   {% block picture %}{% endblock %}
 </section>
 
-{{ page.content }}
+{% block text %}{{ topics[name].content }}{% endblock %}
 
 {% set all = topics.values() | list %}
 {% set place = all.index(page) + 1 %}

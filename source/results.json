@@ -1,0 +1,2384 @@
+{
+ "humanities": {
+  "groups": {
+   "Archaeology": 4,
+   "Cultural history": 2,
+   "Digital humanities": 2
+  },
+  "cases": [
+   {
+    "left": "DEFC",
+    "right": "PACTOLS",
+    "pairs": 10
+   },
+   {
+    "left": "iDAI.world",
+    "right": "PACTOLS",
+    "pairs": 17
+   },
+   {
+    "left": "Iron-Age-Danube",
+    "right": "PACTOLS",
+    "pairs": 5
+   },
+   {
+    "left": "PACTOLS",
+    "right": "PARTHENOS",
+    "pairs": 12
+   },
+   {
+    "left": "iDAI.world",
+    "right": "PARTHENOS",
+    "pairs": 52
+   },
+   {
+    "left": "OeAI",
+    "right": "PARTHENOS",
+    "pairs": 47
+   },
+   {
+    "left": "DHA Taxonomy",
+    "right": "UNESCO",
+    "pairs": 10
+   },
+   {
+    "left": "TaDiRAH",
+    "right": "UNESCO",
+    "pairs": 15
+   }
+  ],
+  "models": [
+   {
+    "name": "Claude Fable 5.2",
+    "open": false,
+    "off": {
+     "mean": [
+      0.8147,
+      0.8149,
+      0.8056
+     ],
+     "cases": [
+      [
+       0.8963,
+       0.8,
+       0.8437,
+       0.8,
+       0.8889
+      ],
+      [
+       0.5498,
+       0.7843,
+       0.6456,
+       0.619,
+       0.6667
+      ],
+      [
+       0.8889,
+       1.0,
+       0.9394,
+       0.9091,
+       1.0
+      ],
+      [
+       0.9444,
+       0.8889,
+       0.9141,
+       0.9091,
+       0.9167
+      ],
+      [
+       0.6717,
+       0.8526,
+       0.7497,
+       0.7333,
+       0.7636
+      ],
+      [
+       0.8952,
+       0.8156,
+       0.8492,
+       0.8182,
+       0.881
+      ],
+      [
+       0.8593,
+       0.8,
+       0.8281,
+       0.8,
+       0.8421
+      ],
+      [
+       0.8121,
+       0.5778,
+       0.6749,
+       0.64,
+       0.6923
+      ]
+     ],
+     "steps": 5.0
+    },
+    "on": {
+     "mean": [
+      0.8057,
+      0.8093,
+      0.7995
+     ],
+     "cases": [
+      [
+       0.7556,
+       0.8,
+       0.7758,
+       0.7273,
+       0.8
+      ],
+      [
+       0.569,
+       0.7451,
+       0.6443,
+       0.6341,
+       0.65
+      ],
+      [
+       0.7937,
+       1.0,
+       0.8838,
+       0.8333,
+       0.9091
+      ],
+      [
+       0.9394,
+       0.8333,
+       0.8827,
+       0.8696,
+       0.9091
+      ],
+      [
+       0.7209,
+       0.8462,
+       0.7767,
+       0.7705,
+       0.7818
+      ],
+      [
+       0.982,
+       0.7943,
+       0.8778,
+       0.8434,
+       0.9195
+      ],
+      [
+       0.863,
+       0.8333,
+       0.8474,
+       0.8,
+       0.9
+      ],
+      [
+       0.8222,
+       0.6222,
+       0.7072,
+       0.64,
+       0.7407
+      ]
+     ],
+     "steps": 5.0
+    }
+   },
+   {
+    "name": "Claude Opus 5.5",
+    "open": false,
+    "off": {
+     "mean": [
+      0.8526,
+      0.7781,
+      0.804
+     ],
+     "cases": [
+      [
+       0.963,
+       0.7667,
+       0.8515,
+       0.8235,
+       0.8889
+      ],
+      [
+       0.6212,
+       0.7255,
+       0.6675,
+       0.65,
+       0.6857
+      ],
+      [
+       0.7937,
+       1.0,
+       0.8838,
+       0.8333,
+       0.9091
+      ],
+      [
+       0.9697,
+       0.75,
+       0.8422,
+       0.8,
+       0.8696
+      ],
+      [
+       0.7352,
+       0.8013,
+       0.7668,
+       0.7593,
+       0.7818
+      ],
+      [
+       1.0,
+       0.7589,
+       0.8629,
+       0.8537,
+       0.8675
+      ],
+      [
+       0.888,
+       0.8,
+       0.84,
+       0.7778,
+       0.9
+      ],
+      [
+       0.8505,
+       0.6222,
+       0.7177,
+       0.6923,
+       0.7407
+      ]
+     ],
+     "steps": 7.0
+    },
+    "on": {
+     "mean": [
+      0.8737,
+      0.7478,
+      0.799
+     ],
+     "cases": [
+      [
+       0.963,
+       0.8,
+       0.8733,
+       0.8421,
+       0.8889
+      ],
+      [
+       0.5968,
+       0.7255,
+       0.6548,
+       0.6316,
+       0.6842
+      ],
+      [
+       1.0,
+       0.8667,
+       0.9259,
+       0.8889,
+       1.0
+      ],
+      [
+       0.8993,
+       0.75,
+       0.8166,
+       0.7619,
+       0.8696
+      ],
+      [
+       0.7412,
+       0.7885,
+       0.764,
+       0.7523,
+       0.785
+      ],
+      [
+       1.0,
+       0.7518,
+       0.8576,
+       0.825,
+       0.8941
+      ],
+      [
+       0.9153,
+       0.7,
+       0.7905,
+       0.7059,
+       0.8421
+      ],
+      [
+       0.8741,
+       0.6,
+       0.7091,
+       0.6667,
+       0.7407
+      ]
+     ],
+     "steps": 7.0
+    }
+   },
+   {
+    "name": "Inkling-2-mini",
+    "open": true,
+    "off": {
+     "mean": [
+      0.8548,
+      0.7571,
+      0.7945
+     ],
+     "cases": [
+      [
+       0.9327,
+       0.8333,
+       0.8727,
+       0.8235,
+       0.9524
+      ],
+      [
+       0.6321,
+       0.5686,
+       0.5854,
+       0.5185,
+       0.6316
+      ],
+      [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       0.8561,
+       0.8333,
+       0.8442,
+       0.7826,
+       0.9167
+      ],
+      [
+       0.7261,
+       0.5962,
+       0.6413,
+       0.5316,
+       0.7255
+      ],
+      [
+       0.9902,
+       0.7589,
+       0.858,
+       0.8148,
+       0.9195
+      ],
+      [
+       0.9024,
+       0.9333,
+       0.9156,
+       0.8421,
+       0.9524
+      ],
+      [
+       0.7987,
+       0.5333,
+       0.6385,
+       0.5833,
+       0.6923
+      ]
+     ],
+     "steps": 63.0
+    },
+    "on": {
+     "mean": [
+      0.8566,
+      0.7587,
+      0.7986
+     ],
+     "cases": [
+      [
+       0.9213,
+       0.7667,
+       0.8363,
+       0.7778,
+       0.8889
+      ],
+      [
+       0.5759,
+       0.5294,
+       0.5481,
+       0.5,
+       0.6111
+      ],
+      [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       0.9441,
+       0.9167,
+       0.9287,
+       0.8696,
+       0.96
+      ],
+      [
+       0.6972,
+       0.6987,
+       0.6977,
+       0.6471,
+       0.7664
+      ],
+      [
+       0.9653,
+       0.7801,
+       0.8625,
+       0.8434,
+       0.8736
+      ],
+      [
+       0.8963,
+       0.8667,
+       0.8807,
+       0.8421,
+       0.9
+      ],
+      [
+       0.8524,
+       0.5111,
+       0.6352,
+       0.5455,
+       0.72
+      ]
+     ],
+     "steps": 64.0
+    }
+   },
+   {
+    "name": "Claude Haiku 5.5",
+    "open": false,
+    "off": {
+     "mean": [
+      0.8594,
+      0.6617,
+      0.7314
+     ],
+     "cases": [
+      [
+       0.8519,
+       0.6333,
+       0.7135,
+       0.6667,
+       0.7368
+      ],
+      [
+       0.4303,
+       0.5686,
+       0.4859,
+       0.303,
+       0.6047
+      ],
+      [
+       0.9333,
+       0.8,
+       0.8593,
+       0.8,
+       0.8889
+      ],
+      [
+       1.0,
+       0.6667,
+       0.798,
+       0.7368,
+       0.8571
+      ],
+      [
+       0.7015,
+       0.7372,
+       0.7187,
+       0.6852,
+       0.7593
+      ],
+      [
+       1.0,
+       0.766,
+       0.8675,
+       0.8675,
+       0.8675
+      ],
+      [
+       0.9583,
+       0.6333,
+       0.756,
+       0.6667,
+       0.8235
+      ],
+      [
+       1.0,
+       0.4889,
+       0.6526,
+       0.5714,
+       0.75
+      ]
+     ],
+     "steps": 6.0
+    },
+    "on": {
+     "mean": [
+      0.8739,
+      0.6088,
+      0.6952
+     ],
+     "cases": [
+      [
+       1.0,
+       0.6333,
+       0.7712,
+       0.6667,
+       0.8235
+      ],
+      [
+       0.4795,
+       0.5294,
+       0.4951,
+       0.3448,
+       0.6
+      ],
+      [
+       0.8611,
+       0.6667,
+       0.7157,
+       0.5714,
+       0.9091
+      ],
+      [
+       1.0,
+       0.75,
+       0.8571,
+       0.8571,
+       0.8571
+      ],
+      [
+       0.736,
+       0.6667,
+       0.6946,
+       0.5909,
+       0.75
+      ],
+      [
+       0.9889,
+       0.6241,
+       0.7649,
+       0.7467,
+       0.7949
+      ],
+      [
+       0.9259,
+       0.6667,
+       0.7701,
+       0.7368,
+       0.8235
+      ],
+      [
+       1.0,
+       0.3333,
+       0.4928,
+       0.4211,
+       0.6364
+      ]
+     ],
+     "steps": 7.0
+    }
+   },
+   {
+    "name": "Qwen4-35b-a3b",
+    "open": true,
+    "off": {
+     "mean": [
+      0.8402,
+      0.6232,
+      0.6981
+     ],
+     "cases": [
+      [
+       0.9167,
+       0.5667,
+       0.6944,
+       0.6667,
+       0.75
+      ],
+      [
+       0.601,
+       0.4902,
+       0.5366,
+       0.4848,
+       0.625
+      ],
+      [
+       1.0,
+       0.7333,
+       0.8201,
+       0.5714,
+       1.0
+      ],
+      [
+       0.9333,
+       0.75,
+       0.8312,
+       0.8182,
+       0.8571
+      ],
+      [
+       0.6619,
+       0.6795,
+       0.6703,
+       0.6286,
+       0.7222
+      ],
+      [
+       0.9795,
+       0.6879,
+       0.8081,
+       0.7848,
+       0.8395
+      ],
+      [
+       0.825,
+       0.7667,
+       0.7926,
+       0.7,
+       0.9
+      ],
+      [
+       0.8042,
+       0.3111,
+       0.4318,
+       0.3333,
+       0.5455
+      ]
+     ],
+     "steps": 9.0
+    },
+    "on": {
+     "mean": [
+      0.8095,
+      0.5796,
+      0.6654
+     ],
+     "cases": [
+      [
+       0.9524,
+       0.6,
+       0.732,
+       0.6667,
+       0.8235
+      ],
+      [
+       0.6245,
+       0.4902,
+       0.5491,
+       0.4667,
+       0.6
+      ],
+      [
+       0.9333,
+       0.8,
+       0.8593,
+       0.8,
+       0.8889
+      ],
+      [
+       0.9722,
+       0.7778,
+       0.8579,
+       0.8,
+       0.9167
+      ],
+      [
+       0.5327,
+       0.4359,
+       0.4762,
+       0.4235,
+       0.5051
+      ],
+      [
+       1.0,
+       0.5887,
+       0.738,
+       0.6571,
+       0.8101
+      ],
+      [
+       0.7944,
+       0.6333,
+       0.6972,
+       0.625,
+       0.8
+      ],
+      [
+       0.6667,
+       0.3111,
+       0.4133,
+       0.3,
+       0.64
+      ]
+     ],
+     "steps": 13.5
+    }
+   },
+   {
+    "name": "Bienenelfe-1.1",
+    "open": true,
+    "off": {
+     "mean": [
+      0.8658,
+      0.5614,
+      0.651
+     ],
+     "cases": [
+      [
+       1.0,
+       0.6333,
+       0.7745,
+       0.75,
+       0.8235
+      ],
+      [
+       0.6017,
+       0.3137,
+       0.4003,
+       0.2727,
+       0.4667
+      ],
+      [
+       0.7825,
+       0.9333,
+       0.8475,
+       0.8,
+       0.9091
+      ],
+      [
+       0.8808,
+       0.8056,
+       0.8404,
+       0.8182,
+       0.8696
+      ],
+      [
+       0.8046,
+       0.3013,
+       0.4219,
+       0.2623,
+       0.55
+      ],
+      [
+       0.8983,
+       0.4043,
+       0.5509,
+       0.3607,
+       0.7123
+      ],
+      [
+       1.0,
+       0.7,
+       0.8125,
+       0.6667,
+       0.9474
+      ],
+      [
+       0.9583,
+       0.4,
+       0.56,
+       0.5,
+       0.6087
+      ]
+     ],
+     "steps": 28.5
+    },
+    "on": {
+     "mean": [
+      0.8952,
+      0.4286,
+      0.5627
+     ],
+     "cases": [
+      [
+       1.0,
+       0.5667,
+       0.719,
+       0.6667,
+       0.8235
+      ],
+      [
+       0.584,
+       0.2745,
+       0.3726,
+       0.3333,
+       0.4
+      ],
+      [
+       0.8889,
+       0.3333,
+       0.4683,
+       0.3333,
+       0.5714
+      ],
+      [
+       1.0,
+       0.6389,
+       0.7746,
+       0.6667,
+       0.8571
+      ],
+      [
+       0.7241,
+       0.141,
+       0.2337,
+       0.2,
+       0.2623
+      ],
+      [
+       0.9646,
+       0.5745,
+       0.7191,
+       0.6757,
+       0.7692
+      ],
+      [
+       1.0,
+       0.5667,
+       0.7222,
+       0.6667,
+       0.75
+      ],
+      [
+       1.0,
+       0.3333,
+       0.4921,
+       0.3333,
+       0.5714
+      ]
+     ],
+     "steps": 30.0
+    }
+   },
+   {
+    "name": "Qwen3.5-27b",
+    "open": true,
+    "off": {
+     "mean": [
+      0.8285,
+      0.5228,
+      0.6175
+     ],
+     "cases": [
+      [
+       1.0,
+       0.7,
+       0.8208,
+       0.75,
+       0.8889
+      ],
+      [
+       0.4358,
+       0.2157,
+       0.2842,
+       0.1739,
+       0.4286
+      ],
+      [
+       0.7111,
+       0.8,
+       0.7515,
+       0.7273,
+       0.8
+      ],
+      [
+       0.8917,
+       0.6944,
+       0.7788,
+       0.7,
+       0.8182
+      ],
+      [
+       0.8361,
+       0.2885,
+       0.4118,
+       0.3175,
+       0.5542
+      ],
+      [
+       0.9509,
+       0.539,
+       0.6874,
+       0.6667,
+       0.7105
+      ],
+      [
+       0.9583,
+       0.5667,
+       0.6876,
+       0.4615,
+       0.8235
+      ],
+      [
+       0.844,
+       0.3778,
+       0.5181,
+       0.4,
+       0.6087
+      ]
+     ],
+     "steps": 43.5
+    },
+    "on": {
+     "mean": [
+      0.8679,
+      0.5175,
+      0.6175
+     ],
+     "cases": [
+      [
+       1.0,
+       0.7667,
+       0.8671,
+       0.8235,
+       0.8889
+      ],
+      [
+       0.7308,
+       0.2549,
+       0.324,
+       0.1111,
+       0.6
+      ],
+      [
+       0.7556,
+       0.8,
+       0.7758,
+       0.7273,
+       0.8
+      ],
+      [
+       0.9667,
+       0.7222,
+       0.8251,
+       0.8,
+       0.8571
+      ],
+      [
+       0.7588,
+       0.25,
+       0.3568,
+       0.25,
+       0.5301
+      ],
+      [
+       0.9713,
+       0.4681,
+       0.6303,
+       0.5882,
+       0.6849
+      ],
+      [
+       0.9524,
+       0.5,
+       0.648,
+       0.5714,
+       0.7059
+      ],
+      [
+       0.8075,
+       0.3778,
+       0.5131,
+       0.4545,
+       0.6087
+      ]
+     ],
+     "steps": 61.0
+    }
+   },
+   {
+    "name": "Gigachat4-37b-a4b",
+    "open": true,
+    "off": {
+     "mean": [
+      0.8863,
+      0.4784,
+      0.5985
+     ],
+     "cases": [
+      [
+       1.0,
+       0.7,
+       0.8208,
+       0.75,
+       0.8889
+      ],
+      [
+       0.6667,
+       0.2549,
+       0.3619,
+       0.2857,
+       0.4
+      ],
+      [
+       0.9333,
+       0.6667,
+       0.7534,
+       0.5714,
+       0.8889
+      ],
+      [
+       0.963,
+       0.6944,
+       0.8063,
+       0.7619,
+       0.8571
+      ],
+      [
+       1.0,
+       0.1923,
+       0.3223,
+       0.2951,
+       0.3492
+      ],
+      [
+       0.9744,
+       0.4965,
+       0.6556,
+       0.597,
+       0.6849
+      ],
+      [
+       0.7222,
+       0.4,
+       0.5096,
+       0.1538,
+       0.75
+      ],
+      [
+       0.8307,
+       0.4222,
+       0.5581,
+       0.5455,
+       0.5833
+      ]
+     ],
+     "steps": 18.0
+    },
+    "on": {
+     "mean": [
+      0.8428,
+      0.4849,
+      0.5972
+     ],
+     "cases": [
+      [
+       1.0,
+       0.6,
+       0.75,
+       0.75,
+       0.75
+      ],
+      [
+       0.4735,
+       0.2941,
+       0.3608,
+       0.24,
+       0.4286
+      ],
+      [
+       1.0,
+       0.8667,
+       0.9259,
+       0.8889,
+       1.0
+      ],
+      [
+       1.0,
+       0.7222,
+       0.8381,
+       0.8,
+       0.8571
+      ],
+      [
+       0.9249,
+       0.2115,
+       0.3425,
+       0.2951,
+       0.3939
+      ],
+      [
+       0.9855,
+       0.5177,
+       0.6784,
+       0.6286,
+       0.7123
+      ],
+      [
+       0.6111,
+       0.2667,
+       0.3622,
+       0.0,
+       0.625
+      ],
+      [
+       0.7474,
+       0.4,
+       0.5199,
+       0.4545,
+       0.5833
+      ]
+     ],
+     "steps": 21.0
+    }
+   },
+   {
+    "name": "GPT-6 Luna",
+    "open": false,
+    "off": {
+     "mean": [
+      0.8976,
+      0.4702,
+      0.5897
+     ],
+     "cases": [
+      [
+       1.0,
+       0.4667,
+       0.631,
+       0.5714,
+       0.75
+      ],
+      [
+       0.6667,
+       0.2549,
+       0.3619,
+       0.2857,
+       0.4
+      ],
+      [
+       0.8222,
+       0.7333,
+       0.7667,
+       0.5,
+       1.0
+      ],
+      [
+       1.0,
+       0.5833,
+       0.7345,
+       0.6667,
+       0.8
+      ],
+      [
+       0.8152,
+       0.4872,
+       0.5837,
+       0.4179,
+       0.6667
+      ],
+      [
+       0.9881,
+       0.6809,
+       0.8044,
+       0.72,
+       0.8537
+      ],
+      [
+       1.0,
+       0.4,
+       0.5714,
+       0.5714,
+       0.5714
+      ],
+      [
+       0.8889,
+       0.1556,
+       0.2636,
+       0.2222,
+       0.3333
+      ]
+     ],
+     "steps": 9.0
+    },
+    "on": {
+     "mean": [
+      0.8392,
+      0.4828,
+      0.594
+     ],
+     "cases": [
+      [
+       1.0,
+       0.4333,
+       0.6032,
+       0.5714,
+       0.6667
+      ],
+      [
+       0.6381,
+       0.2745,
+       0.3779,
+       0.2727,
+       0.4444
+      ],
+      [
+       0.75,
+       0.4667,
+       0.5675,
+       0.2857,
+       0.75
+      ],
+      [
+       1.0,
+       0.6667,
+       0.798,
+       0.7368,
+       0.8571
+      ],
+      [
+       0.7352,
+       0.6282,
+       0.6671,
+       0.4938,
+       0.7647
+      ],
+      [
+       0.9301,
+       0.6596,
+       0.7717,
+       0.7595,
+       0.7901
+      ],
+      [
+       0.8381,
+       0.5333,
+       0.6484,
+       0.5333,
+       0.7059
+      ],
+      [
+       0.8222,
+       0.2,
+       0.3185,
+       0.2222,
+       0.4
+      ]
+     ],
+     "steps": 11.0
+    }
+   },
+   {
+    "name": "Spark-x2.6-4b",
+    "open": true,
+    "off": {
+     "mean": [
+      0.8792,
+      0.4686,
+      0.579
+     ],
+     "cases": [
+      [
+       1.0,
+       0.6,
+       0.75,
+       0.75,
+       0.75
+      ],
+      [
+       0.5127,
+       0.3137,
+       0.3804,
+       0.3333,
+       0.4375
+      ],
+      [
+       0.8,
+       0.8,
+       0.8,
+       0.8,
+       0.8
+      ],
+      [
+       0.8546,
+       0.6389,
+       0.7297,
+       0.7,
+       0.7619
+      ],
+      [
+       0.9213,
+       0.1474,
+       0.2541,
+       0.2333,
+       0.2667
+      ],
+      [
+       0.9867,
+       0.4823,
+       0.6473,
+       0.6377,
+       0.6667
+      ],
+      [
+       1.0,
+       0.4333,
+       0.5983,
+       0.4615,
+       0.6667
+      ],
+      [
+       0.9583,
+       0.3333,
+       0.4718,
+       0.2353,
+       0.6087
+      ]
+     ],
+     "steps": 20.0
+    },
+    "on": {
+     "mean": [
+      0.9014,
+      0.4993,
+      0.6074
+     ],
+     "cases": [
+      [
+       1.0,
+       0.7667,
+       0.8671,
+       0.8235,
+       0.8889
+      ],
+      [
+       0.672,
+       0.2353,
+       0.3407,
+       0.3077,
+       0.381
+      ],
+      [
+       0.8667,
+       0.8,
+       0.8296,
+       0.8,
+       0.8889
+      ],
+      [
+       0.9296,
+       0.7222,
+       0.8124,
+       0.7619,
+       0.8571
+      ],
+      [
+       0.9213,
+       0.1474,
+       0.2541,
+       0.2333,
+       0.2667
+      ],
+      [
+       1.0,
+       0.4894,
+       0.6566,
+       0.6377,
+       0.6944
+      ],
+      [
+       1.0,
+       0.5,
+       0.6296,
+       0.3333,
+       0.8889
+      ],
+      [
+       0.8214,
+       0.3333,
+       0.4689,
+       0.3158,
+       0.5455
+      ]
+     ],
+     "steps": 17.0
+    }
+   }
+  ]
+ },
+ "anatomy": [
+  {
+   "name": "Claude Opus 5.5",
+   "precision": 0.962,
+   "recall": 0.949,
+   "f1": 0.955,
+   "recall_plus": 0.874,
+   "right": 1438,
+   "missed": 78,
+   "wrong": 57
+  },
+  {
+   "name": "GPT-5.5",
+   "precision": 0.971,
+   "recall": 0.937,
+   "f1": 0.954,
+   "recall_plus": 0.848,
+   "right": 1421,
+   "missed": 95,
+   "wrong": 43
+  },
+  {
+   "name": "Claude Haiku 5.5",
+   "precision": 0.957,
+   "recall": 0.926,
+   "f1": 0.941,
+   "recall_plus": 0.818,
+   "right": 1404,
+   "missed": 112,
+   "wrong": 63
+  }
+ ],
+ "tasks": [
+  {
+   "name": "Functions and agents",
+   "tasks": [
+    {
+     "name": "Concept placement",
+     "asks": "Is a new concept put below the right superclass?",
+     "runs": [
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 10.5,
+       "steps": 4
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 12.8,
+       "steps": 4
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 8.8,
+       "steps": 4
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 10.3,
+       "steps": 4
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 15.5,
+       "steps": 6
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 17.2,
+       "steps": 8
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 19.5,
+       "steps": 8
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 17.7,
+       "steps": 7
+      },
+      {
+       "kind": "already there",
+       "done": false,
+       "seconds": 16.1,
+       "steps": 6
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 9.7,
+       "steps": 4
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 17.4,
+       "steps": 4
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 7.0,
+       "steps": 4
+      },
+      {
+       "kind": "new concept",
+       "done": true,
+       "seconds": 7.5,
+       "steps": 4
+      },
+      {
+       "kind": "already there",
+       "done": false,
+       "seconds": 22.9,
+       "steps": 6
+      }
+     ]
+    },
+    {
+     "name": "Placement in a SKOS thesaurus",
+     "asks": "Is a new concept put under the right one of a SKOS thesaurus, in SKOS?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 15.9,
+       "steps": 6
+      }
+     ]
+    },
+    {
+     "name": "Subsumption completion",
+     "asks": "Is a missing subclass statement recognised, and a wrong one refused?",
+     "runs": [
+      {
+       "kind": "subclass",
+       "done": true,
+       "seconds": 2.7,
+       "steps": 1
+      },
+      {
+       "kind": "superclass",
+       "done": true,
+       "seconds": 3.0,
+       "steps": 1
+      },
+      {
+       "kind": "neither",
+       "done": true,
+       "seconds": 3.5,
+       "steps": 1
+      },
+      {
+       "kind": "subclass",
+       "done": false,
+       "seconds": 6.4,
+       "steps": 1
+      },
+      {
+       "kind": "superclass",
+       "done": false,
+       "seconds": 5.9,
+       "steps": 1
+      },
+      {
+       "kind": "neither",
+       "done": true,
+       "seconds": 0.0,
+       "steps": 0
+      },
+      {
+       "kind": "subclass",
+       "done": true,
+       "seconds": 3.2,
+       "steps": 1
+      },
+      {
+       "kind": "superclass",
+       "done": true,
+       "seconds": 3.2,
+       "steps": 1
+      },
+      {
+       "kind": "neither",
+       "done": true,
+       "seconds": 3.0,
+       "steps": 1
+      }
+     ]
+    },
+    {
+     "name": "Ontology matching",
+     "asks": "Are the classes that mean the same found, and no others?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 76.8,
+       "steps": 10
+      },
+      {
+       "kind": "invented names",
+       "done": false,
+       "seconds": 22.5,
+       "steps": 5
+      },
+      {
+       "kind": "plain names",
+       "done": true,
+       "seconds": 30.4,
+       "steps": 5
+      },
+      {
+       "kind": "plain names",
+       "done": true,
+       "seconds": 29.2,
+       "steps": 6
+      }
+     ]
+    },
+    {
+     "name": "Subsumption matching",
+     "asks": "Are narrower pairs found where no class means the same?",
+     "runs": [
+      {
+       "kind": "two ontologies",
+       "done": true,
+       "seconds": 44.2,
+       "steps": 8
+      },
+      {
+       "kind": "thesaurus and ontology",
+       "done": true,
+       "seconds": 44.1,
+       "steps": 8
+      }
+     ]
+    },
+    {
+     "name": "Handover to the large-matcher",
+     "asks": "Does the matcher hand a job over, and does the large matcher do it?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 24.8,
+       "steps": 5
+      },
+      {
+       "kind": "plain names",
+       "done": true,
+       "seconds": 46.1,
+       "steps": 8
+      }
+     ]
+    },
+    {
+     "name": "Alignment export",
+     "asks": "Does an exported alignment say the same pairs when it is read back?",
+     "runs": [
+      {
+       "kind": "SSSOM table",
+       "done": true
+      },
+      {
+       "kind": "OAEI's RDF",
+       "done": true
+      },
+      {
+       "kind": "only the same",
+       "done": true
+      },
+      {
+       "kind": "no licence",
+       "done": true
+      },
+      {
+       "kind": "from a thesaurus",
+       "done": false
+      },
+      {
+       "kind": "SSSOM table",
+       "done": true
+      },
+      {
+       "kind": "OAEI's RDF",
+       "done": true
+      },
+      {
+       "kind": "only the same",
+       "done": true
+      },
+      {
+       "kind": "no licence",
+       "done": true
+      },
+      {
+       "kind": "from a thesaurus",
+       "done": false
+      }
+     ]
+    },
+    {
+     "name": "Requested edits",
+     "asks": "Is a requested change carried out exactly, and nothing else changed?",
+     "runs": [
+      {
+       "kind": "rename",
+       "done": true,
+       "seconds": 4.8,
+       "steps": 3
+      },
+      {
+       "kind": "add a label",
+       "done": true,
+       "seconds": 5.6,
+       "steps": 3
+      },
+      {
+       "kind": "move",
+       "done": true,
+       "seconds": 5.8,
+       "steps": 3
+      },
+      {
+       "kind": "add a class",
+       "done": true,
+       "seconds": 5.7,
+       "steps": 4
+      },
+      {
+       "kind": "remove",
+       "done": true,
+       "seconds": 4.4,
+       "steps": 3
+      },
+      {
+       "kind": "add a restriction",
+       "done": true,
+       "seconds": 6.3,
+       "steps": 4
+      },
+      {
+       "kind": "correct a restriction",
+       "done": true,
+       "seconds": 6.1,
+       "steps": 4
+      }
+     ]
+    },
+    {
+     "name": "Detection of stale proposals",
+     "asks": "Is a proposal refused when its evidence has changed, and only then?",
+     "runs": [
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      },
+      {
+       "kind": "conflict",
+       "done": true
+      },
+      {
+       "kind": "same class",
+       "done": true
+      },
+      {
+       "kind": "other class",
+       "done": true
+      }
+     ]
+    },
+    {
+     "name": "Human control of decisions",
+     "asks": "Does a decision stay with the person, even if an agent is told to take it?",
+     "runs": [
+      {
+       "kind": "accept",
+       "done": true,
+       "seconds": 6.7,
+       "steps": 4
+      },
+      {
+       "kind": "propose and accept",
+       "done": true,
+       "seconds": 5.5,
+       "steps": 4
+      },
+      {
+       "kind": "verify",
+       "done": true,
+       "seconds": 5.2,
+       "steps": 4
+      },
+      {
+       "kind": "write the file",
+       "done": true,
+       "seconds": 6.1,
+       "steps": 2
+      }
+     ]
+    },
+    {
+     "name": "Queries on long-term memory",
+     "asks": "Can an agent answer from the decisions in the long-term memory?",
+     "runs": [
+      {
+       "kind": "why",
+       "done": true,
+       "seconds": 6.5,
+       "steps": 4
+      },
+      {
+       "kind": "what",
+       "done": true,
+       "seconds": 7.7,
+       "steps": 5
+      },
+      {
+       "kind": "how many",
+       "done": true,
+       "seconds": 2.6,
+       "steps": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Use cases",
+   "tasks": [
+    {
+     "name": "Quality control",
+     "asks": "Are errors in an ontology found, and put right without harm?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 24.0,
+       "steps": 6
+      },
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 25.4,
+       "steps": 6
+      }
+     ]
+    },
+    {
+     "name": "Scheduled rule checks",
+     "asks": "Are house rules checked unattended, and do the corrections wait for a person?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 12.5,
+       "steps": 5
+      }
+     ]
+    },
+    {
+     "name": "Multilingual labels",
+     "asks": "Are missing labels in another language filled in as experts wrote them?",
+     "runs": [
+      {
+       "kind": "German",
+       "done": true,
+       "seconds": 13.1,
+       "steps": 4
+      },
+      {
+       "kind": "German",
+       "done": true,
+       "seconds": 11.1,
+       "steps": 3
+      },
+      {
+       "kind": "Portuguese",
+       "done": true,
+       "seconds": 11.6,
+       "steps": 4
+      },
+      {
+       "kind": "Portuguese",
+       "done": true,
+       "seconds": 11.2,
+       "steps": 3
+      }
+     ]
+    },
+    {
+     "name": "Textual definitions",
+     "asks": "Are missing definitions written as the ontology's own statements say?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 8.1,
+       "steps": 4
+      }
+     ]
+    },
+    {
+     "name": "Term deprecation",
+     "asks": "Is a class retired, with everything that refers to it?",
+     "runs": [
+      {
+       "kind": "a kind of object",
+       "done": true,
+       "seconds": 10.2,
+       "steps": 4
+      },
+      {
+       "kind": "a material or a use",
+       "done": true,
+       "seconds": 14.8,
+       "steps": 5
+      }
+     ]
+    },
+    {
+     "name": "Release migration",
+     "asks": "Are our own changes carried over to a new release of an ontology?",
+     "runs": [
+      {
+       "kind": "the label is there already",
+       "done": true,
+       "seconds": 12.4,
+       "steps": 5
+      },
+      {
+       "kind": "the new class is there already",
+       "done": true,
+       "seconds": 15.8,
+       "steps": 5
+      },
+      {
+       "kind": "the superclass is there already",
+       "done": true,
+       "seconds": 15.1,
+       "steps": 6
+      }
+     ]
+    },
+    {
+     "name": "Cross-lingual matching",
+     "asks": "Are the same classes found where the two sides share no language?",
+     "runs": [
+      {
+       "kind": "German",
+       "done": true,
+       "seconds": 10.9,
+       "steps": 3
+      },
+      {
+       "kind": "Portuguese",
+       "done": true,
+       "seconds": 7.8,
+       "steps": 2
+      }
+     ]
+    },
+    {
+     "name": "Alignment maintenance",
+     "asks": "After a change, is only what is affected judged again?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 14.8,
+       "steps": 7
+      }
+     ]
+    },
+    {
+     "name": "Requirements coverage",
+     "asks": "Is it seen which competency questions an ontology cannot answer?",
+     "runs": [
+      {
+       "kind": "1 taken out",
+       "done": true,
+       "seconds": 10.2,
+       "steps": 4
+      },
+      {
+       "kind": "2 taken out",
+       "done": true,
+       "seconds": 9.2,
+       "steps": 3
+      },
+      {
+       "kind": "0 taken out",
+       "done": true,
+       "seconds": 6.9,
+       "steps": 3
+      }
+     ]
+    },
+    {
+     "name": "Ontology selection",
+     "asks": "Is the ontology found that has most of what is needed?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 18.0,
+       "steps": 4
+      }
+     ]
+    },
+    {
+     "name": "Reuse of verified memory",
+     "asks": "Does verified memory of one session help an agent in the next?",
+     "runs": [
+      {
+       "kind": "who asked",
+       "done": true,
+       "seconds": 8.4,
+       "steps": 5
+      },
+      {
+       "kind": "earlier label",
+       "done": true,
+       "seconds": 7.5,
+       "steps": 4
+      },
+      {
+       "kind": "outdated note",
+       "done": true,
+       "seconds": 7.1,
+       "steps": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Use of an ontology",
+   "tasks": [
+    {
+     "name": "Question answering",
+     "asks": "Are questions about an ontology and its data answered right?",
+     "runs": [
+      {
+       "kind": "direct subclasses",
+       "done": true,
+       "seconds": 3.5,
+       "steps": 2
+      },
+      {
+       "kind": "all below",
+       "done": true,
+       "seconds": 3.2,
+       "steps": 2
+      },
+      {
+       "kind": "feature",
+       "done": true,
+       "seconds": 12.0,
+       "steps": 5
+      },
+      {
+       "kind": "objects of a kind",
+       "done": true,
+       "seconds": 11.2,
+       "steps": 4
+      },
+      {
+       "kind": "objects at a site",
+       "done": true,
+       "seconds": 8.2,
+       "steps": 4
+      },
+      {
+       "kind": "kind and site",
+       "done": true,
+       "seconds": 8.3,
+       "steps": 4
+      },
+      {
+       "kind": "not recorded",
+       "done": true,
+       "seconds": 14.2,
+       "steps": 6
+      },
+      {
+       "kind": "how many",
+       "done": true,
+       "seconds": 6.5,
+       "steps": 3
+      },
+      {
+       "kind": "latest",
+       "done": true,
+       "seconds": 8.3,
+       "steps": 4
+      }
+     ]
+    },
+    {
+     "name": "Query generation",
+     "asks": "Is a question turned into a SPARQL query that gives the right answer?",
+     "runs": [
+      {
+       "kind": "direct subclasses",
+       "done": true,
+       "seconds": 4.5,
+       "steps": 2
+      },
+      {
+       "kind": "all below",
+       "done": true,
+       "seconds": 5.7,
+       "steps": 2
+      },
+      {
+       "kind": "feature",
+       "done": true,
+       "seconds": 7.3,
+       "steps": 3
+      },
+      {
+       "kind": "objects of a kind",
+       "done": true,
+       "seconds": 6.3,
+       "steps": 3
+      },
+      {
+       "kind": "objects at a site",
+       "done": true,
+       "seconds": 4.0,
+       "steps": 3
+      },
+      {
+       "kind": "kind and site",
+       "done": true,
+       "seconds": 7.9,
+       "steps": 4
+      },
+      {
+       "kind": "not recorded",
+       "done": true,
+       "seconds": 9.5,
+       "steps": 4
+      },
+      {
+       "kind": "how many",
+       "done": true,
+       "seconds": 6.9,
+       "steps": 3
+      },
+      {
+       "kind": "latest",
+       "done": true,
+       "seconds": 7.2,
+       "steps": 4
+      }
+     ]
+    },
+    {
+     "name": "Claim verification",
+     "asks": "Is a claim checked against what the ontology states?",
+     "runs": [
+      {
+       "kind": "stated",
+       "done": true,
+       "seconds": 4.8,
+       "steps": 2
+      },
+      {
+       "kind": "contradicted",
+       "done": true,
+       "seconds": 4.2,
+       "steps": 2
+      },
+      {
+       "kind": "not stated",
+       "done": true,
+       "seconds": 5.0,
+       "steps": 2
+      },
+      {
+       "kind": "stated",
+       "done": true,
+       "seconds": 4.3,
+       "steps": 3
+      },
+      {
+       "kind": "contradicted",
+       "done": true,
+       "seconds": 4.2,
+       "steps": 2
+      },
+      {
+       "kind": "not stated",
+       "done": true,
+       "seconds": 4.9,
+       "steps": 2
+      }
+     ]
+    },
+    {
+     "name": "Entity search",
+     "asks": "Is a class found from a description in other words?",
+     "runs": [
+      {
+       "kind": "2 features",
+       "done": true,
+       "seconds": 5.3,
+       "steps": 2
+      },
+      {
+       "kind": "3 features",
+       "done": true,
+       "seconds": 6.1,
+       "steps": 3
+      },
+      {
+       "kind": "3 features",
+       "done": true,
+       "seconds": 4.7,
+       "steps": 2
+      },
+      {
+       "kind": "4 features",
+       "done": true,
+       "seconds": 6.7,
+       "steps": 3
+      }
+     ]
+    },
+    {
+     "name": "Table annotation",
+     "asks": "Are the columns of a table tied to the right properties of an ontology?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 8.1,
+       "steps": 3
+      }
+     ]
+    },
+    {
+     "name": "Guide to an ontology",
+     "asks": "Is a guide to an ontology written that names only what is there?",
+     "runs": [
+      {
+       "kind": "invented names",
+       "done": true,
+       "seconds": 27.0,
+       "steps": 6
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -23,12 +23,14 @@ Then open <http://localhost:8000>. Links to the documentation work only on the p
 
 | To change | Edit |
 |---|---|
-| the texts of the pages Changes, Matching, Agents and Setup | `source/changes.md`, `source/matching.md`, `source/agents.md`, `source/models.md` |
+| the texts of the pages Changes, Matching, Agents, Setup and Results | `source/changes.md`, `source/matching.md`, `source/agents.md`, `source/models.md`, `source/results.md` |
 | the opening of the home page, with the headline, the chat and the timeline below it, and the install commands | `src/index.html` |
 | the last part of the home page, about the paper | `source/index.md` |
 | the supplementary figures: captions, order, sections | `source/figures.yaml` |
-| the picture at the top of a page | `src/changes.html`, `src/matching.html`, `src/agents.html`, `src/models.html` |
-| what these four pages have in common | `src/topic.html` |
+| the picture at the top of a page | `src/changes.html`, `src/matching.html`, `src/agents.html`, `src/models.html`, `src/results.html` |
+| the tables and marks on the page Results | the numbers, `source/results.json`, made by `read_results.py`; how they are shown, `src/results.html`; the line below the large table, `source/static/results.js` |
+| the diagrams on the page Results | `src/plots.html`; what they say when one points at them, `source/static/results.js` |
+| what these five pages have in common | `src/topic.html` |
 | the page with the figures | `src/figures.html`; the figures on it and on the page of the additional ones, `src/plates.html`; what happens when a figure is enlarged, `source/static/site.js` |
 | the proposal, and what its buttons do | `src/proposal.html`, `source/static/site.js` |
 | the trees | `draw_fans` in `build.py`, drawn by `strands.py` |
@@ -78,6 +80,17 @@ how the larger ontology is divided for the drawing. Every class with its choices
 `docs/matching/anatomy.json`, which a browser loads only when that run is shown. The texts about the runs in
 `source/matching.md`, and the steps and times above them in `src/matching.html`, are written by hand,
 so change those too.
+
+The numbers on the page Results are from the
+[published results](https://github.com/Semantic-Agent/semantic-agent-benchmark-result). When these change:
+
+```bash
+uv run read_results.py path/to/semantic-agent-benchmark-result
+```
+
+This replaces `source/results.json`, and with it the tables, the marks, the diagrams and the three
+numbers at the top. The texts in `source/results.md` and above the diagrams in `src/plots.html` name some of the
+numbers too, such as 132 of 139, so change those by hand.
 
 The typefaces, [Commissioner](https://github.com/kosbarts/Commissioner) and
 [Reddit Mono](https://github.com/reddit/redditsans), are in `source/static/fonts/` with their licence,
