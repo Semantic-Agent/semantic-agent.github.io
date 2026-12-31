@@ -57,7 +57,8 @@
 
 <footer class="foot ground">
   <nav aria-label="Footer">
-    <div><h2>What it does</h2>{{ links(topics.values()) }}</div>
+    {# Without the pages that are in the list of the paper. #}
+    <div><h2>What it does</h2>{{ links(topics.values() | rejectattr("href", "in", meta_data.paper | map(attribute="href") | list)) }}</div>
     <div><h2>The paper</h2>{{ links(meta_data.paper) }}</div>
     <div><h2>The tool</h2>{{ links(meta_data.docs) }}{{ links(meta_data.more) }}</div>
   </nav>

@@ -56,6 +56,10 @@ What the pages show is real. The chat on the home page took place, with the mode
 28 December 2026 (run r-203cadc981), about [CIDOC CRM](https://cidoc-crm.org/) 7.1.3. The terminal shows
 its lines as `semantic-agent chat` prints them, with all 29 calls, but without the first lines and a greeting,
 and cut where it says "...". The timeline below it has the three events of the file that the agent wrote.
+The other two examples in that window are the commands of the page Changes and the small run of the page
+Matching, as it was printed when the benchmark started it, with all its calls. Its command and its last lines
+are shortened.
+How fast the three play is `--pace` in `src/styles.css`.
 
 The proposal on the page Changes is what `semantic-agent propose replace` makes of a
 mistake in the [Pizza ontology](http://www.co-ode.org/ontologies/pizza/2.0.0) 2.0.0 (CC BY 3.0): the pizza

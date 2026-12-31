@@ -1,7 +1,7 @@
 ---
 Menu: Setup
 Link: Choose your LLM
-Teaser: Claude, a model at OpenAI, or one on your own server. It looks things up in your ontologies, answers questions and proposes changes.
+Teaser: Claude, OpenAI, or your own server.
 Title: Choose your LLM
 Summary: It looks things up in your ontologies, answers questions and proposes changes. It can be Claude, a model at OpenAI, or one on a server of your own.
 ---

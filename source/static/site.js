@@ -17,7 +17,8 @@ function copies(button, text) {
       said = "Not copied";
     }
     button.firstChild.data = said; // what follows names the command, for those who only hear it
-    setTimeout(() => { button.firstChild.data = "Copy"; }, 1600);
+    button.dataset.said = said; // the button in the opening has no words, and shows this beside it
+    setTimeout(() => { button.firstChild.data = "Copy"; delete button.dataset.said; }, 1600);
   });
 }
 for (const button of document.querySelectorAll("[data-copy]")) copies(button, document.getElementById(button.dataset.copy).textContent);

@@ -1,7 +1,7 @@
 ---
 Menu: Results
 Link: See how well it works
-Teaser: Ontology matching on two tracks of the OAEI, and 28 tasks with known answers. Of the 139 runs of these tasks, 132 met their criterion.
+Teaser: The evaluation results of the paper.
 Title: How well it works
 Summary: The evaluation results of our paper, with ontology matching on two tracks of the OAEI and 28 tasks with known answers. We ran and scored everything ourselves, so these are not official results of the OAEI.
 ---

@@ -1,7 +1,7 @@
 ---
 Menu: Changes
 Link: Change an ontology
-Teaser: You see which statements would go in and which would come out before anything happens. Your own file is only read.
+Teaser: Nothing changes until you accept it.
 Title: Nothing changes until you accept it
 Summary: A model can only propose a change, and so can you. A proposal shows which statements would come out and which would go in. This one corrects a mistake in the Pizza ontology.
 ---

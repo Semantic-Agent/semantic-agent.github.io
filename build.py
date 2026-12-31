@@ -41,12 +41,34 @@ config = SiteConfig(
 )
 
 
+def unbroken(code: str) -> str:
+    """Code in which no option or id is broken at a hyphen."""
+    return re.sub(r"(?<![^\s>])[\w-]*-(?:&gt;|[\w-]+)", r'<span class="nb">\g<0></span>', code)
+
+
+def typed(html: str, start: float, each: float = 0.025, words: bool = False) -> str:
+    """A text that comes letter by letter, or word by word, "each" seconds after the other from "start" on.
+
+    What one hears instead of seeing it is the whole text, once. styles.css shows each part at its time, "--at".
+    """
+    number, parts = 0, []
+    for part in re.split(r"(<[^>]+>)", html):
+        if part.startswith("<"):
+            parts.append(part)
+            continue
+        for one in re.findall(r"\s*\S+\s*" if words else r"&\w+;|.", part):
+            parts.append(f'<span style="--at:{start + number * each:.2f}">{one}</span>')
+            number += 1
+    return (f'<span class="aside">{re.sub(r"<[^>]+>", "", html)}</span>'
+            f'<span class="{"told" if words else "typed"}" style="--each:{each}" aria-hidden="true">{"".join(parts)}</span>')
+
+
 def dress_code(html: str) -> str:
     """Makes code easier to read: what one types ("$ ...") stands out, and no option or id is broken at a hyphen."""
 
     def dress(found: re.Match) -> str:
         code = re.sub(r"(?m)^\$ (.*)$", r"<i>$</i> <b>\1</b>", found[1])
-        return "<code>" + re.sub(r"(?<![^\s>])[\w-]*-(?:&gt;|[\w-]+)", r'<span class="nb">\g<0></span>', code) + "</code>"
+        return f"<code>{unbroken(code)}</code>"
 
     return re.sub(r"(?s)<code>(.*?)</code>", dress, html)
 
@@ -74,6 +96,7 @@ class ProjectSite(Site):
 
     def __init__(self, config: SiteConfig) -> None:
         super().__init__(config)
+        self.env.filters.update(unbroken=unbroken, typed=typed)
         self.env.globals.update(
             has_posts=HAS_POSTS,
             figures=self.read_figures("source/figures.yaml", "source/static/figures", "/figures/", "S"),
@@ -125,8 +148,19 @@ class ProjectSite(Site):
                             "sub": f"Step {number} of {len(run['steps'])}", "tools": ", ".join(step["tools"]), "says": step["says"],
                             "all": " ".join([step["all"], *(f"The question: {question}" for question in step["questions"])]),
                             "counts": [len(keys) for keys in opened.values()], "pairs": [len(saved), len(doubts - saved)]})
+        # For the home page: the pairs that were kept, each with the step in which the agent had come to both of
+        # the two, in that order. It comes to one by opening it, or by asking about the pair. If it did neither,
+        # it had found that one by a search, and the step of the other counts.
+        bridge = []
+        for pair in (pair for pair in run["pairs"] if pair["kept"]):
+            keys = [pair["left"], pair["right"]]
+            asked = next((number for number, step in enumerate(run["steps"], 1) if keys in step["asks"]), 0)
+            came = [next((number for number, step in enumerate(run["steps"], 1) if key in step[side]), asked)
+                    for side, key in zip(("left", "right"), keys)]
+            bridge.append({"left": run["left"]["concepts"][keys[0]][0], "right": run["right"]["concepts"][keys[1]], "step": max(came)})
+        bridge.sort(key=lambda pair: pair["step"])
         return {
-            **run, "chapters": chapters, "moments": moments,
+            **run, "chapters": chapters, "moments": moments, "bridge": bridge, "sheaf": strands.sheaf(len(bridge)),
             "large": strands.replay(run, width=800, reach=150, row=23, thin=3.6, size=15, gap=1.5),
             "small": strands.replay(run, width=350, reach=16, row=31, thin=1.4, size=14, gap=0.15, every=7, flat=True),
         }

@@ -116,6 +116,20 @@ def fan(text: str, bends: list, proposed: tuple = (), **how) -> dict:
     return {"svg": svg, "rows": rows, "leaves": leaves}
 
 
+def sheaf(count: int, gap: float = 0.13) -> str:
+    """Strands that leave one point, in the middle on the left, and open to "count" rows on the right.
+
+    Like fan(), without a size of its own. "gap" is how far they are apart where they begin, in rows.
+    Each comes at a time of its own, which the page gives as "--t0", "--t1" and so on.
+    """
+    drawn = []
+    for row in range(count):
+        end = 10 * row + 5
+        start = 5 * count + 10 * gap * (row - (count - 1) / 2)
+        drawn.append(f'<path style="--at: var(--t{row})" d="M0 {start:g}H8C55 {start:g} 45 {end:g} 92 {end:g}H100"/>')
+    return f'<svg viewBox="0 0 100 {10 * count}" preserveAspectRatio="none" aria-hidden="true">{"".join(drawn)}</svg>'
+
+
 def width_of(name: str) -> float:
     """How wide a name is in the font of the site, in parts of its size."""
     return sum(WIDTHS.get(letter, 0.57) for letter in name)

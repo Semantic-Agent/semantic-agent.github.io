@@ -1,7 +1,7 @@
 ---
 Menu: Matching
 Link: Match two ontologies
-Teaser: You get a list of pairs, as an RDF Alignment file or an SSSOM table. Watch an agent find 11 of them, and another one 1,495, in runs from our benchmark.
+Teaser: Watch two real runs, step by step.
 Title: Match two ontologies
 Summary: You get a list of pairs, and both ontologies stay as they are. Here are two real runs from our benchmark. Stop them where you like, and look up what the agent asked, what it chose, and why.
 ---

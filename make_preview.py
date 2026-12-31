@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 SIZE = {"width": 1200, "height": 630}  # what the sites that show such pictures ask for
 
 STYLE = """
-  .skip, .menu, #menu, .top, .intro > p, .chat, .hero ~ *, .foot { display: none !important; }
+  .skip, .menu, #menu, .top, .intro > :not(h1), .chat, .life:not(.for-describe), .bridge, .hero ~ *, .foot { display: none !important; }
   .home .hero { display: block; height: 630px; padding: 35px 64px 0; overflow: hidden; }
   .home .hero .intro { width: auto; max-width: none; margin: 0; padding: 0; }
   .home .hero h1 { width: auto; max-width: none; font-size: 80px; line-height: 1.03; }

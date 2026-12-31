@@ -5,8 +5,9 @@
 SNAPSHOT is a folder of semantic-agent-benchmark/snapshots/ with its two zip
 files unpacked; TEST-CASES and REFERENCES are the folders DH/ and reference/
 beside it. The step numbers, the times and what each step looked at are read
-from the run's log. Nothing else of the log is taken: it also holds the paths
-of the machine it ran on.
+from the run's log, and so is what the run printed, for the example "Match" of
+the home page: the calls, and how it ended. Nothing else of the log is taken: it
+also holds the paths of the machine it ran on.
 """
 import json
 import re
@@ -94,6 +95,14 @@ def read_steps(log: list) -> tuple[list, float]:
     return steps, at
 
 
+def printed_by(log: list) -> dict:
+    """What one saw in the terminal: a line for each call, with the number of its step, and the last lines."""
+    calls = [line for line in log if re.match(r" *\d+  \w+", line)]
+    end = [line for line in log[log.index("Finished."):] if re.match(r"Finished\.|summary: |Second opinions: ", line)]
+    assert not any(re.search(r"(?<![\w<])/\w+/\w+", line) for line in calls + end), "a path of the machine is in what is taken"
+    return {"calls": calls, "end": end}
+
+
 def main(snapshot: str, cases: str, references: str, model: str, case: str, setting: str, repeat: str) -> None:
     run = Path(snapshot, "run-logs/runs", model, case, setting, f"rep{repeat}", "run.log")
     log = run.read_text(encoding="utf-8").splitlines()
@@ -179,6 +188,7 @@ def main(snapshot: str, cases: str, references: str, model: str, case: str, sett
         "reference": len(true),
         "pairs": [{"left": a, "right": b, **facts} for (a, b), facts in pairs.items()],
         "steps": told,
+        "printed": printed_by(log),
     }
     text = json.dumps(result, ensure_ascii=False, indent=1)
     # A list of plain values on one line.

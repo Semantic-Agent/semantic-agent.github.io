@@ -16,53 +16,157 @@
 {% block main_class %}home{% endblock %}
 
 {% block content %}
+{# What is installed, and the picture on the buttons that copy: both are in the opening and in "Install" below. #}
+{% set package = '"semantic-agent<wbr>[anthropic,<wbr>openai,<wbr>mcp]"' %}
+{% set copy = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8.7" height="8.7" rx="2"/><path d="M10.6 5.3V3.8a2 2 0 0 0-2-2H3.8a2 2 0 0 0-2 2v4.8a2 2 0 0 0 2 2h1.5"/></svg>' %}
 <section class="hero ground">
   <div class="intro">
     <h1><b>Semantic-Agent</b><span class="aside">:</span> <span>a knowledge agent for ontology engineering</span></h1>
     <p>It answers questions about OWL, RDFS and SKOS ontologies, changes them, matches them, and finds where a new concept belongs.</p>
+    <div class="command">
+      <pre><span aria-hidden="true">$</span><code id="install-now"><b>pip install</b> {{ package }}</code></pre>
+      <button type="button" data-copy="install-now" hidden>Copy<span class="aside"> the command to install it</span>{{ copy }}</button>
+    </div>
+    <p class="go"><a class="button" href="/Semantic-Agent/">Get started</a> <a href="#install">Other ways to install</a></p>
   </div>
 
-  {# A chat that took place: run r-203cadc981, with Claude Sonnet 5.6, of 28 December 2026. Every line is as
+  {# Three examples, one at a time. As with the commands to install, the browser switches between them by
+     itself: what belongs to one has the class "for-NAME", see "The three examples" in styles.css.
+
+     Describe: a chat that took place: run r-203cadc981, with Claude Sonnet 5.6, of 28 December 2026. Every line is as
      semantic-agent prints it. Left out are a greeting before the question, and what comes after "…". All 29
      calls are here, and they scroll as in a terminal. Below the opening, over its whole width, are the three
-     events of the file that the agent wrote. The numbers are the seconds after which a line appears. #}
+     events of the file that the agent wrote. "--at" is the second at
+     which something appears, or begins to be typed; "--pace" in styles.css makes all of it slower or faster.
+
+     Change: the commands of the page about changes, source/changes.md, and what its proposal does.
+     Match: the small run of the page about matching, source/run-places.json, as it was printed. The benchmark
+     started it with this command; its goal goes on, and has "--profile judge-on" after it. #}
   <div class="chat">
     {% set looked = "E12_Production E96_Purchase E8_Acquisition E9_Move E22_Human-Made_Object E52_Time-Span E21_Person E53_Place E35_Title E41_Appellation E55_Type E74_Group P108_has_produced P14_carried_out_by P7_took_place_at P4_has_time-span P82a_begin_of_the_begin P82b_end_of_the_end P24_transferred_title_of P22_transferred_title_to P25_moved P26_moved_to P102_has_title P1_is_identified_by P2_has_type P190_has_symbolic_content P3_has_note".split() %}
     {% set briefly = ("E53_Place", "E35_Title", "E41_Appellation", "E55_Type", "E74_Group", "P3_has_note") %}
-    <div class="terminal" role="group" aria-label="A chat in the terminal">
-      <p class="titlebar" aria-hidden="true">semantic-agent chat
-        <svg viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h9M53.5 1.5l9 9M62.5 1.5l-9 9"/><rect x="27.5" y="1.5" width="9" height="9" rx="1"/></svg></p>
-      <div class="screen">
-        <p><span class="prompt">$</span> <kbd>semantic-agent chat</kbd></p>
-        <p class="after"><span class="prompt">you&gt;</span> <kbd>Describe the life of the Mona Lisa in CIDOC CRM. Leonardo da Vinci painted it in Florence between 1503 and 1519, King Francis I of France bought it around 1518, and in 1797 it was moved to the Louvre. Look up every class and property you use, save the data as mona-lisa.ttl.</kbd></p>
+    <div class="terminal" role="group" aria-label="Three examples in the terminal">
+      <div class="titlebar">
+        <div class="tools" role="radiogroup" aria-label="Example">
+          {% for example in ("Describe", "Change", "Match") %}
+          <label><input type="radio" name="example" value="{{ example | lower }}"{% if loop.first %} checked{% endif %}>{{ example }}</label>
+          {% endfor %}
+        </div>
+        <svg aria-hidden="true" viewBox="0 0 64 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h9M53.5 1.5l9 9M62.5 1.5l-9 9"/><rect x="27.5" y="1.5" width="9" height="9" rx="1"/></svg>
+      </div>
+      <div class="screens">
+      <div class="screen for-describe">
+        <p><span class="prompt">$</span> <kbd>{{ "semantic-agent chat" | typed(0.2, 0.04) }}</kbd></p>
+        <p class="after at" style="--at: 1.2"><span class="prompt">you&gt;</span> <kbd>{{ "Describe the life of the Mona Lisa in CIDOC CRM. Leonardo da Vinci painted it in Florence between 1503 and 1519, King Francis I of France bought it around 1518, and in 1797 it was moved to the Louvre. Look up every class and property you use, save the data as mona-lisa.ttl." | typed(1.4, 0.011) }}</kbd></p>
         <div class="calls after" tabindex="0" role="group" aria-label="The {{ looked | length + 2 }} calls">
           <ul>
-            <li style="--at: 0.2s">  · search_entities ontology='crm' text='production carried out by took place at time-span' limit=30  ok</li>
+            <li style="--at: 4.9">  · search_entities ontology='crm' text='production carried out by took place at time-span' limit=30  ok</li>
             {% for name in looked %}
-            <li style="--at: {{ "%.2f" | format(0.35 + 0.035 * loop.index0) }}s">  · describe_entity ontology='crm' entity='{{ name }}'{{ " size='paragraph'" if name in briefly }}  ok</li>
+            <li style="--at: {{ "%.2f" | format(5.2 + 0.1 * loop.index0) }}">  · describe_entity ontology='crm' entity='{{ name }}'{{ " size='paragraph'" if name in briefly }}  ok</li>
             {% endfor %}
-            <li style="--at: 1.4s">  · <b>write_file</b> file='mona-lisa.ttl' content='@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/…  ok</li>
+            <li style="--at: 8.1">  · <b>write_file</b> file='mona-lisa.ttl' content='@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/…  ok</li>
             <li class="working" aria-hidden="true">working… (Ctrl-C stops)</li>
           </ul>
         </div>
-        <p class="reply">I saved the data to <code>mona-lisa.ttl</code> in the project folder. The ontology itself is unchanged. …</p>
-        <p class="reply after" aria-hidden="true"><span class="prompt">you&gt;</span> <i></i></p>
+        <p class="reply">{{ "I saved the data to <code>mona-lisa.ttl</code> in the project folder. The ontology itself is unchanged. …" | typed(8.7, 0.06, words=True) }}</p>
+        <p class="reply after at" style="--at: 9.9" aria-hidden="true"><span class="prompt">you&gt;</span> <i></i></p>
+      </div>
+      <div class="screen for-change">
+        {% for at, command, answers in (
+          (0.2, "block get pizza --about FourSeasons", ("Block b-72ec946785@1c1db63b  (new)", "...")),
+          (2.4, "propose replace b-72ec946785 four-seasons.ttl", ("Proposal <b>p-b2a9cd056e</b>  (proposed)", "...", "Nothing has been changed yet.")),
+          (6.0, "proposal accept p-b2a9cd056e", ("Accepted p-b2a9cd056e. Ontology 'pizza' has changed:", "...")),
+          (8.0, "export pizza --to pizza-new.owl", ("Exported pizza: 1944 statements to pizza-new.owl",))) %}
+        <p class="at{% if not loop.first %} after{% endif %}" style="--at: {{ at - 0.2 }}"><span class="prompt">$</span> <kbd>{{ ("semantic-agent " ~ command) | unbroken | typed(at) }}</kbd></p>
+        {% set answered = at + 0.025 * (command | length + 15) + 0.35 %}
+        {% for answer in answers %}
+        <p class="at" style="--at: {{ "%.2f" | format(answered + 0.08 * loop.index0) }}">{{ answer | unbroken }}</p>
+        {% endfor %}
+        {% endfor %}
+        <p class="reply after at" style="--at: 10" aria-hidden="true"><span class="prompt">$</span> <i></i></p>
+      </div>
+      <div class="screen for-match">
+        <p class="at" style="--at: 0"><span class="prompt">$</span> <kbd>{{ 'semantic-agent agent run matcher "Match pactols with parthenos. Keep only the pairs whose two things mean the same, …"' | typed(0.2, 0.04) }}</kbd></p>
+        <p class="at" style="--at: 5.2">Running matcher with model 'local' (<span class="nb">inkling-2-mini-1m</span>, …).</p>
+        {# All its calls. Those of one step come together, 0.12 seconds after each other, and then the model
+           thinks, for 1.1 seconds. "when" keeps the second at which each step begins. #}
+        {% set calls = runs.places.printed.calls %}
+        {% set now, when = namespace(at=4.9, step=0), {} %}
+        <div class="calls after" tabindex="0" role="group" aria-label="The {{ calls | length }} calls, in {{ runs.places.steps | length }} steps">
+          <ul>
+            {% for call in calls %}
+            {% set step = call[:3] | int %}
+            {% set now.at = now.at + (0.12 if step == now.step else 1.1) %}
+            {% if step != now.step %}{% set _ = when.update({step: now.at}) %}{% endif %}
+            {% set now.step = step %}
+            <li style="--at: {{ "%.2f" | format(now.at) }}">{{ call | e | replace("save_alignment", "<b>save_alignment</b>") }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% set finished, summary, opinions = runs.places.printed.end %}
+        <p class="at after" style="--at: {{ "%.2f" | format(now.at + 1) }}">{{ finished }}</p>
+        <p>{{ (summary.split("), ")[:3] | join("), ") ~ "), …") | typed(now.at + 1.3, 0.07, words=True) }}</p>
+        <p class="at" style="--at: {{ "%.2f" | format(now.at + 3) }}">{{ opinions.split(", ")[0] }}, …</p>
+        <p class="reply after at" style="--at: {{ "%.2f" | format(now.at + 3.8) }}" aria-hidden="true"><span class="prompt">$</span> <i></i></p>
+      </div>
       </div>
     </div>
-    <p class="source">A real chat, shortened. The model is <span class="nb">Claude Sonnet 5.6</span>. Below are the events it saved.</p>
+    <p class="source for-describe">A real chat, shortened. The model is <span class="nb">Claude Sonnet 5.6</span>. Below are the events it saved.</p>
+    <p class="source for-change">Real commands, shortened. Below is what the proposal does. <a href="/changes/">Decide it yourself</a></p>
+    <p class="source for-match">All {{ runs.places.steps | length }} steps of a real run, sped up. The model is <span class="nb">Inkling-2-mini</span>. <a href="/matching/">Watch it</a></p>
   </div>
 
-  <div class="life">
+  <div class="life for-describe">
     <p><b>Mona Lisa</b> <small>E22 Human-Made Object</small></p>
     <ol>
       {% for date, number, event, links in (
         ("1503–1519", "E12", "Production", (("P14 carried out by", "Leonardo da Vinci"), ("P7 took place at", "Florence"))),
         ("around 1518", "E96", "Purchase", (("P22 transferred title to", "Francis I"),)),
         ("1797", "E9", "Move", (("P26 moved to", "Louvre"),))) %}
-      <li style="--n: {{ loop.index0 }}"><b>{{ date }}</b> <span class="event"><small>{{ number }}</small> {{ event }}</span>
+      <li style="--n: {{ loop.index0 }}; --at: {{ 8.3 + 0.5 * loop.index0 }}"><b>{{ date }}</b> <span class="event"><small>{{ number }}</small> {{ event }}</span>
         {% for property, thing in links %}<span class="link"><small>{{ property }}</small> <b>{{ thing }}</b></span> {% endfor %}</li>
       {% endfor %}
     </ol>
+  </div>
+
+  <div class="life for-change">
+    <p><b>Four Seasons</b> <small>Pizza ontology 2.0.0</small></p>
+    <ol>
+      <li style="--n: 0; --at: 4.4"><b>takes out</b> <span class="event"><small>Quatro</small> Queijos</span>
+        <span class="link"><small>its label in Portuguese</small> <b>“four cheeses”</b></span></li>
+      <li style="--n: 1; --at: 4.9"><b>puts in</b> <span class="event"><small>Quatro</small> Estacoes</span>
+        <span class="link"><small>its label in Portuguese</small> <b>“four seasons”</b></span></li>
+      <li class="done" style="--n: 2; --at: 9.6"><b>once you accept</b> <span class="event">pizza-new.owl</span>
+        <span class="link"><small>and your own file</small> <b>is as it was</b></span></li>
+    </ol>
+  </div>
+
+  {# The two vocabularies from both sides. The pairs come one by one while the run plays: each when the agent
+     has come to both of its concepts, and at least a second after the one before. The agent saves them all
+     at the end, and then their threads get bright. "--t0", "--t1" and so on are the seconds of the pairs. #}
+  {% set run = runs.places %}
+  {% set saves = run.steps | selectattr("saves") | first %}
+  {% set saved = when[run.steps.index(saves) + 1] + 0.3 %}
+  {% set last, times = namespace(at=0), [] %}
+  {% for pair in run.bridge %}
+  {% set last.at = [when[pair.step] + 0.3, last.at + 1.4] | max %}
+  {% set _ = times.append(last.at) %}
+  {% endfor %}
+  <div class="bridge for-match" style="--rows: {{ times | length }}; --saved: {{ "%.2f" | format(saved) }}{% for at in times %}; --t{{ loop.index0 }}: {{ "%.2f" | format(at) }}{% endfor %}">
+    <p><b>{{ run.left.name | upper }}</b> <small>{{ run.left.concepts | length }} concepts</small></p>
+    {{ run.sheaf }}
+    <p class="count" aria-hidden="true">
+      {% for at in [0] + times %}
+      <span style="--at: {{ "%.2f" | format(at + (1.4 if loop.index0 else 0)) }}; --for: {{ "%.2f" | format(times[loop.index0] + 1.4 - at - (1.4 if loop.index0 else 0)) if not loop.last else 0 }}">{{ loop.index0 }} pair{{ "" if loop.index0 == 1 else "s" }}</span>
+      {% endfor %}
+    </p>
+    <ol aria-label="The {{ times | length }} pairs">
+      {% for pair in run.bridge %}
+      <li{% if pair.left != pair.right %} class="differ"{% endif %} style="--at: var(--t{{ loop.index0 }})"><span>{{ pair.left }}</span><i><span class="aside"> = </span></i><span>{{ pair.right }}</span></li>
+      {% endfor %}
+    </ol>
+    {{ run.sheaf }}
+    <p><b>{{ run.right.name | upper }}</b> <small>{{ run.right.count }} concepts</small></p>
   </div>
 </section>
 
@@ -74,8 +178,8 @@
       <div class="code">
         <div class="toolbar">
           <div class="tools" role="radiogroup" aria-label="Install with">
-            <label><input type="radio" name="tool" value="uv" checked>uv</label>
-            <label><input type="radio" name="tool" value="pip">pip</label>
+            <label><input type="radio" name="tool" value="pip" checked>pip</label>
+            <label><input type="radio" name="tool" value="uv">uv</label>
           </div>
           <div class="either">
             <p class="for-uv">No uv yet? <a href="https://docs.astral.sh/uv/getting-started/installation/">Get uv</a></p>
@@ -83,10 +187,10 @@
           </div>
         </div>
         <div class="either">
-          {% for tool, command in (("uv", "uv tool install"), ("pip", "pip install")) %}
+          {% for tool, command in (("pip", "pip install"), ("uv", "uv tool install")) %}
           <div class="command for-{{ tool }}">
-            <pre><span aria-hidden="true">$</span><code id="install-{{ tool }}"><b>{{ command }}</b> "semantic-agent<wbr>[anthropic,<wbr>openai,<wbr>mcp]"</code></pre>
-            <button type="button" data-copy="install-{{ tool }}" hidden>Copy<span class="aside"> the command for {{ tool }}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5.5" y="5.5" width="8.7" height="8.7" rx="2"/><path d="M10.6 5.3V3.8a2 2 0 0 0-2-2H3.8a2 2 0 0 0-2 2v4.8a2 2 0 0 0 2 2h1.5"/></svg></button>
+            <pre><span aria-hidden="true">$</span><code id="install-{{ tool }}"><b>{{ command }}</b> {{ package }}</code></pre>
+            <button type="button" data-copy="install-{{ tool }}" hidden>Copy<span class="aside"> the command for {{ tool }}</span>{{ copy }}</button>
           </div>
           {% endfor %}
         </div>
