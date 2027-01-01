@@ -45,7 +45,7 @@
   {# In a narrow window the menu opens over the page. The browser does that by itself. #}
   <button type="button" class="menu" popovertarget="menu">Menu</button>
   <nav id="menu" class="ground" popover aria-label="Main">
-    <div>{{ links(topics.values()) }}{{ links(meta_data.paper[:1]) }}</div>
+    <div>{{ links(topics.values()) }}{{ links(meta_data.paper | selectattr("href", "equalto", "/figures/")) }}</div>
     <div>{% if has_posts %}<a href="/blog_index.html">Blog</a>{% endif %}{{ links(meta_data.docs) }}</div>
     <button type="button" class="menu" popovertarget="menu" popovertargetaction="hide">Close</button>
   </nav>

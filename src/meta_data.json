@@ -11,6 +11,7 @@
         {"name": "GitHub", "href": "https://github.com/Semantic-Agent/Semantic-Agent"}
     ],
     "paper": [
+        {"name": "Paper on arXiv", "href": "https://arxiv.org/abs/2612.47277"},
         {"name": "Supplementary figures", "href": "/figures/"},
         {"name": "Results", "href": "/results/"},
         {"name": "Evaluation datasets", "href": "https://github.com/Semantic-Agent/semantic-agent-eval"},

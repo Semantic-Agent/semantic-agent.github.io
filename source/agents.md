@@ -1,7 +1,7 @@
 ---
 Menu: Agents
 Link: Give an agent a task
-Teaser: Five agents, and a check on every result.
+Teaser: Five specialists, and an assistant to talk with.
 Title: Give an agent a task
 Summary: It works by itself until the task is done, or gives up and says why. It can propose changes, but it cannot accept them.
 ---

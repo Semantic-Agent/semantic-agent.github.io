@@ -19,7 +19,7 @@ Summary: The evaluation results of our paper, with ontology matching on two trac
 number is the mean F1 of three runs.
 
 **What it shows.** Claude Fable 5.2, Claude Opus 5.5 and Inkling-2-mini, which has open weights, do best,
-with about 0.80. A second opinion asks the same model again about unsure pairs, and rarely helps.
+with about 0.80. A second opinion asks the same model again about unsure pairs, and has no consistent effect.
 
 **Compared with others.** The best participant of OAEI 2026, LogMap KG, has 0.61. We scored our runs
 ourselves, following the OAEI. [All participants](/figures/#matching-results)
@@ -76,7 +76,7 @@ They show whether a function works, not how well it does in general.
 
 <div class="two three" markdown="1">
 
-**The paper.** *Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents*
+**The paper.** [*Semantic-Agent: A Framework for Ontology Engineering with LLM-based Agents*](https://arxiv.org/abs/2612.47277)
 
 **The data.** [All results](https://github.com/Semantic-Agent/semantic-agent-benchmark-result) and
 [the 28 tasks](https://github.com/Semantic-Agent/semantic-agent-eval)

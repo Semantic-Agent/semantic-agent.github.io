@@ -23,9 +23,9 @@ function copies(button, text) {
 }
 for (const button of document.querySelectorAll("[data-copy]")) copies(button, document.getElementById(button.dataset.copy).textContent);
 
-// The code on the other pages gets the same button, if it is only commands, or a file. Where the
+// The code on the other pages, and how to cite the paper, get the same button, if it is only commands, or a file. Where the
 // answers of the tool stand between the commands, it shows what happened and is not there to be copied.
-for (const block of document.querySelectorAll(".topic .highlight")) {
+for (const block of document.querySelectorAll(".topic .highlight, .paper .highlight")) {
   const text = block.querySelector("code").textContent.trimEnd();
   const typed = [...block.querySelectorAll("i + b")].map((line) => line.textContent);
   if (typed.length && typed.length < text.split("\n").length) continue;

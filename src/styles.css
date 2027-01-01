@@ -554,6 +554,7 @@
   }
   .hero .intro > .go {
     max-width: none;
+    column-gap: 1.25rem;
     margin-top: 1.25rem;
     font-size: 1.125rem;
   }
@@ -3195,8 +3196,17 @@
   .paper .split p {
     max-width: none;
   }
-  .paper .split ul {
+  .paper .split p + :is(p, ul) {
+    margin-top: 0.4rem;
+  }
+  .paper .split p + ul {
     margin-top: 1rem;
+  }
+  .paper .split h3 {
+    margin-top: 2rem;
+  }
+  .paper .highlight pre {
+    font-size: 0.875rem;
   }
   .paper .split li {
     display: flex;
